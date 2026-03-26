@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="theme-color" content="#FF6B00"/>
+<title>TGVVK — Telangana Vidya Vikasa Kranthi | Platform Vision 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet"/>
+<!-- Chart.js removed: using pure CSS charts for iOS compatibility -->
+<style>
+:root{
+  --or:#FF6B00;--or2:#FF9500;--orL:rgba(255,107,0,0.11);--orM:rgba(255,107,0,0.18);
+  --gr:#34C759;--grL:rgba(52,199,89,0.12);
+  --re:#FF3B30;--reL:rgba(255,59,48,0.12);
+  --bl:#007AFF;--blL:rgba(0,122,255,0.12);
+  --pu:#AF52DE;--puL:rgba(175,82,222,0.12);
+  --in:#5856D6;--inL:rgba(88,86,214,0.12);
+  --te:#5AC8FA;--teL:rgba(90,200,250,0.12);
+  --bg:#F2F2F7;--bg2:#FFFFFF;--bg3:#F2F2F7;
+  --sep:rgba(60,60,67,0.13);--sep2:#C6C6C8;
+  --t1:#1C1C1E;--t2:#636366;--t3:#AEAEB2;--t4:#C7C7CC;
+  --ff:-apple-system,'SF Pro Display','Inter',sans-serif;
+  --sh0:0 1px 3px rgba(0,0,0,0.07),0 1px 2px rgba(0,0,0,0.05);
+  --sh1:0 2px 8px rgba(0,0,0,0.08),0 1px 3px rgba(0,0,0,0.05);
+  --sh2:0 4px 16px rgba(0,0,0,0.10),0 2px 6px rgba(0,0,0,0.05);
+  --sh3:0 8px 30px rgba(0,0,0,0.12),0 3px 10px rgba(0,0,0,0.07);
+  --sh4:0 20px 60px rgba(0,0,0,0.14),0 6px 20px rgba(0,0,0,0.07);
+  --r1:8px;--r2:12px;--r3:16px;--r4:20px;--r5:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:var(--ff);background:var(--bg);color:var(--t1);font-size:15px;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden}
+
+/* ── CONTROL BAR ─────────────────────────────────── */
+.ctrl{
+position:fixed;bottom:0;left:0;right:0;height:58px;
+background:rgba(242,242,247,0.88);
+backdrop-filter:saturate(180%) blur(20px);
+-webkit-backdrop-filter:saturate(180%) blur(20px);
+border-top:1px solid var(–sep);
+display:flex;align-items:center;padding:0 20px;gap:12px;z-index:9000;
+}
+.ctrl-name{font-size:12px;font-weight:500;color:var(–t2);flex-shrink:0;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrl-prog{flex:1;height:4px;background:var(–sep2);border-radius:2px;overflow:hidden}
+.ctrl-fill{height:100%;background:var(–or);border-radius:2px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+.ctrl-num{font-size:11px;font-weight:500;color:var(–t3);flex-shrink:0;font-variant-numeric:tabular-nums}
+.cbtn{height:36px;padding:0 16px;border-radius:36px;border:none;cursor:pointer;
+font-family:var(–ff);font-size:13px;font-weight:600;flex-shrink:0;
+transition:all .2s cubic-bezier(.4,0,.2,1)}
+.cbtn:active{transform:scale(.96)}
+.cprev{background:rgba(0,0,0,0.07);color:var(–t2)}
+.cprev:hover{background:rgba(0,0,0,0.12)}
+.cnext{background:var(–or);color:white;box-shadow:0 2px 8px rgba(255,107,0,0.28)}
+.cnext:hover{background:#E85F00}
+.creset{background:transparent;color:var(–t3);padding:0 10px}
+
+/* ── SLIDE ENGINE ────────────────────────────────── */
+.slide{position:absolute;inset:0;bottom:58px;opacity:0;pointer-events:none;
+transition:opacity .3s cubic-bezier(.4,0,.2,1);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.slide.active{opacity:1;pointer-events:all}
+
+/* ── SHARED LAYOUT ATOMS ─────────────────────────── */
+.pad{padding:36px 44px}
+.pad-sm{padding:24px 28px}
+.vstack{display:flex;flex-direction:column}
+.hstack{display:flex;align-items:center}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(–or);margin-bottom:10px}
+.h1{font-size:48px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;color:var(–t1)}
+.h2{font-size:34px;font-weight:700;letter-spacing:-.7px;line-height:1.1;color:var(–t1)}
+.h3{font-size:22px;font-weight:700;letter-spacing:-.4px;color:var(–t1)}
+.body1{font-size:17px;font-weight:400;line-height:1.55;color:var(–t2)}
+.body2{font-size:15px;font-weight:400;line-height:1.5;color:var(–t2)}
+.caption{font-size:13px;color:var(–t3);font-weight:500}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.col21{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}.mb24{margin-bottom:24px}
+
+/* ── CARDS ───────────────────────────────────────── */
+.card{background:var(–bg2);border-radius:var(–r4);box-shadow:var(–sh1);overflow:hidden}
+.card-p{padding:18px 20px}
+.card-h{padding:14px 18px;border-bottom:1px solid var(–sep)}
+.card-h h3{font-size:16px;font-weight:600;letter-spacing:-.2px}
+.card-h-row{display:flex;align-items:center;justify-content:space-between}
+
+/* ── STAT WIDGET ─────────────────────────────────── */
+.sw{background:var(–bg2);border-radius:var(–r3);padding:16px 18px;box-shadow:var(–sh0);position:relative;overflow:hidden}
+.sw-lbl{font-size:12px;font-weight:500;color:var(–t2);margin-bottom:5px}
+.sw-val{font-size:28px;font-weight:700;letter-spacing:-.7px;line-height:1}
+.sw-sub{font-size:11px;color:var(–t3);margin-top:3px}
+.sw-glow{position:absolute;bottom:-10px;right:-10px;width:50px;height:50px;border-radius:50%;opacity:.13}
+
+/* ── TABLE ───────────────────────────────────────── */
+.tbl{background:var(–bg2);border-radius:var(–r4);box-shadow:var(–sh1);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{padding:9px 14px;text-align:left;font-size:11px;font-weight:600;color:var(–t3);
+text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(–sep)}
+td{padding:11px 14px;border-bottom:1px solid rgba(60,60,67,0.06);font-size:13px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(0,0,0,0.015)}
+
+/* ── BADGES ──────────────────────────────────────── */
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:16px;
+font-size:11px;font-weight:600;letter-spacing:.01em}
+.bH{background:var(–reL);color:var(–re)}.bM{background:rgba(255,149,0,.12);color:var(–or2)}
+.bL{background:var(–grL);color:#1D7A38}.bO{background:var(–reL);color:var(–re)}
+.bR{background:var(–grL);color:#1D7A38}.bF{background:var(–puL);color:var(–pu)}
+.bI{background:var(–inL);color:var(–in)}
+
+/* ── PROGRESS BAR ────────────────────────────────── */
+.pbar{height:5px;background:var(–sep2);border-radius:3px;overflow:hidden;display:inline-block;
+width:60px;vertical-align:middle;margin-right:5px}
+.pbar-f{height:100%;border-radius:3px}
+
+/* ── CHART CARD ──────────────────────────────────── */
+.cc{background:var(–bg2);border-radius:var(–r4);padding:18px;box-shadow:var(–sh1)}
+.cc-lbl{font-size:11px;font-weight:600;color:var(–t2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+canvas{max-height:170px}
+
+/* ── APP CHROME ──────────────────────────────────── */
+.app-wrap{display:flex;flex-direction:column;width:100%;height:100%}
+.app-bar{height:50px;background:rgba(255,255,255,0.82);backdrop-filter:saturate(180%) blur(20px);
+-webkit-backdrop-filter:saturate(180%) blur(20px);
+border-bottom:1px solid var(–sep);display:flex;align-items:center;padding:0 18px;gap:10px;flex-shrink:0}
+.app-logo-ic{width:26px;height:26px;background:linear-gradient(140deg,var(–or2),var(–or));
+border-radius:7px;display:flex;align-items:center;justify-content:center;
+font-size:12px;font-weight:800;color:white}
+.app-logo-nm{font-size:14px;font-weight:700;letter-spacing:-.2px}
+.app-logo-nm span{color:var(–or)}
+.app-sp{flex:1}
+.app-pill{padding:3px 10px;border-radius:14px;font-size:10px;font-weight:600}
+.pill-a{background:var(–orL);color:var(–or)}.pill-t{background:var(–grL);color:#1D7A38}
+.pill-s{background:rgba(255,149,0,.12);color:var(–or2)}.pill-d{background:var(–blL);color:var(–bl)}
+.app-u{font-size:12px;color:var(–t2)}
+.app-signout{padding:5px 12px;background:rgba(0,0,0,0.06);border:none;border-radius:12px;
+font-size:11px;font-weight:500;cursor:pointer;font-family:var(–ff);color:var(–t2)}
+.app-body{display:flex;flex:1;overflow:hidden}
+.app-side{width:208px;background:rgba(242,242,247,0.85);backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);border-right:1px solid var(–sep);padding:10px 7px;flex-shrink:0;overflow-y:auto}
+.side-sec{margin-bottom:16px}
+.side-lbl{font-size:10px;font-weight:600;color:var(–t3);text-transform:uppercase;letter-spacing:.07em;padding:0 9px;margin-bottom:3px}
+.srow{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:9px;cursor:pointer;
+font-size:13px;font-weight:500;color:var(–t2);transition:all .15s;margin-bottom:1px;position:relative}
+.srow:hover{background:rgba(0,0,0,0.06);color:var(–t1)}
+.srow.sel{background:var(–orL);color:var(–or);font-weight:600}
+.srow-ic{font-size:15px;width:20px;text-align:center;flex-shrink:0}
+.srow-badge{margin-left:auto;background:var(–re);color:white;border-radius:8px;padding:1px 5px;font-size:9px;font-weight:700}
+.app-cnt{flex:1;overflow-y:auto;padding:20px 22px}
+
+/* ── BUTTONS ─────────────────────────────────────── */
+.btn{padding:9px 18px;border:none;border-radius:18px;font-family:var(–ff);
+font-size:13px;font-weight:600;cursor:pointer;transition:all .2s cubic-bezier(.4,0,.2,1)}
+.btn:active{transform:scale(.97)}
+.btn-or{background:var(–or);color:white;box-shadow:0 2px 8px rgba(255,107,0,0.22)}
+.btn-or:hover{background:#E85F00}
+.btn-gr{background:var(–grL);color:#1D7A38}.btn-gr:hover{background:rgba(52,199,89,.2)}
+.btn-re{background:var(–reL);color:var(–re)}.btn-bl{background:var(–blL);color:var(–bl)}
+.btn-pu{background:var(–puL);color:var(–pu)}.btn-gh{background:rgba(0,0,0,0.07);color:var(–t2)}
+.btn-xs{padding:5px 11px;font-size:11px;border-radius:12px}.btn-sm{padding:7px 14px;font-size:12px;border-radius:14px}
+
+/* ── INPUT ───────────────────────────────────────── */
+.inp{width:100%;padding:10px 13px;background:var(–bg3);border:1px solid var(–sep2);
+border-radius:var(–r2);color:var(–t1);font-size:14px;font-family:var(–ff);
+outline:none;transition:all .2s}
+.inp:focus{border-color:var(–bl);box-shadow:0 0 0 3px rgba(0,122,255,0.14);background:white}
+
+/* ═══════════════════════════════════════════════════
+SLIDE SPECIFIC STYLES
+═══════════════════════════════════════════════════ */
+
+/* HERO */
+.hero-bg{background:linear-gradient(180deg,#fff 0%,#F2F2F7 100%);display:block;
+overflow-y:auto;text-align:center;padding:28px 20px}
+.hero-app-ic{width:92px;height:92px;background:linear-gradient(145deg,#FF9A45,var(–or),#CC3300);
+border-radius:22px;display:flex;align-items:center;justify-content:center;
+font-size:42px;margin:0 auto 22px;
+box-shadow:0 14px 40px rgba(255,107,0,0.36),0 3px 10px rgba(255,107,0,0.18);
+animation:floatApp 3.5s ease-in-out infinite}
+@keyframes floatApp{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-title{font-size:54px;font-weight:900;letter-spacing:-1.8px;line-height:1;margin-bottom:6px}
+.hero-title span{color:var(–or)}
+.hero-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:22px 0 32px}
+.chip{padding:6px 13px;border-radius:18px;font-size:12px;font-weight:600}
+.chip-or{background:var(–orL);color:var(–or)}.chip-bl{background:var(–blL);color:var(–bl)}
+.chip-gr{background:var(–grL);color:#1D7A38}.chip-pu{background:var(–puL);color:var(–pu)}
+.chip-te{background:var(–teL);color:#167FAD}.chip-re{background:var(–reL);color:var(–re)}
+.chip-in{background:var(–inL);color:var(–in)}
+.hero-stats{display:flex;gap:44px;justify-content:center}
+.hstat-v{font-size:36px;font-weight:800;letter-spacing:-1px;color:var(–or)}
+.hstat-l{font-size:11px;color:var(–t3);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+
+/* AIM SLIDE */
+.aim-slide{background:white;display:block;padding:28px 24px;overflow-y:auto}
+.aim-left{margin-bottom:20px}
+.aim-right{display:flex;flex-direction:column;gap:10px}
+.aim-tag{display:inline-block;padding:4px 13px;border-radius:20px;font-size:12px;font-weight:700;
+background:var(–orL);color:var(–or);margin-bottom:14px;text-transform:uppercase;letter-spacing:.07em}
+.aim-item{display:flex;gap:14px;padding:14px 16px;background:var(–bg);border-radius:var(–r3);align-items:flex-start}
+.aim-ic{font-size:24px;flex-shrink:0;margin-top:2px}
+.aim-title{font-size:14px;font-weight:600;margin-bottom:3px}
+.aim-desc{font-size:12px;color:var(–t2);line-height:1.5}
+
+/* STATE OF GOVT SCHOOLS TODAY */
+.today-slide{background:var(–bg);padding:24px;display:block;overflow-y:auto}
+.stat-big-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.sbig{background:white;border-radius:var(–r4);padding:20px;box-shadow:var(–sh1);text-align:center}
+.sbig-num{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1;margin-bottom:6px}
+.sbig-lbl{font-size:13px;font-weight:600;margin-bottom:4px}
+.sbig-desc{font-size:11px;color:var(–t2);line-height:1.4}
+
+/* BEFORE/AFTER */
+.ba-slide{background:white;padding:44px 52px;display:block;overflow-y:auto}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.ba-col{border-radius:var(–r4);overflow:hidden}
+.ba-head{padding:14px 18px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.ba-before .ba-head{background:#FFF1F0;color:var(–re)}
+.ba-after .ba-head{background:#F0FFF4;color:#1D7A38}
+.ba-list{padding:12px 18px}
+.ba-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(–sep);align-items:flex-start;font-size:13px}
+.ba-row:last-child{border:none}
+.ba-ic{flex-shrink:0;margin-top:1px}
+.ba-text{flex:1;line-height:1.4;color:var(–t2)}
+
+/* SOLUTION OVERVIEW */
+.sol-slide{background:var(–bg);padding:36px 44px;display:block;overflow-y:auto;text-align:center}
+.sol-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;width:100%;max-width:940px;margin-top:20px}
+.sol-card{background:white;border-radius:var(–r3);padding:16px;box-shadow:var(–sh0)}
+.sol-ic{font-size:26px;margin-bottom:9px}
+.sol-name{font-size:13px;font-weight:700;margin-bottom:4px}
+.sol-desc{font-size:11px;color:var(–t2);line-height:1.4}
+.sol-phase{margin-top:8px;font-size:9px;font-weight:700;display:inline-block;padding:2px 7px;border-radius:8px}
+
+/* NOTIFICATION FLOWS */
+.notif-slide{background:white;padding:36px 48px;display:block;overflow-y:auto}
+.notif-flow{display:flex;align-items:flex-start;gap:0;overflow-x:auto;padding:4px 0;margin-top:20px}
+.nf-node{flex-shrink:0;text-align:center;position:relative}
+.nf-circle{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 8px;box-shadow:var(–sh1)}
+.nf-name{font-size:11px;font-weight:600;color:var(–t1);max-width:80px}
+.nf-sub{font-size:10px;color:var(–t2);margin-top:2px;max-width:80px}
+.nf-arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;margin-top:16px;flex-shrink:0}
+.nf-arr-line{width:40px;height:2px;background:linear-gradient(90deg,var(–or),var(–or2))}
+.nf-arr-head{font-size:12px;color:var(–or);margin-top:2px}
+.nf-arr-lbl{font-size:9px;color:var(–t3);margin-top:2px;white-space:nowrap}
+.notif-channels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.nc-card{background:var(–bg);border-radius:var(–r3);padding:16px;border:2px solid transparent}
+.nc-card.active{border-color:var(–or);background:var(–orL)}
+.nc-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.nc-ic{font-size:22px}
+.nc-title{font-size:13px;font-weight:700}
+.nc-who{font-size:11px;font-weight:600;color:var(–t2);margin-bottom:6px}
+.nc-item{font-size:11px;color:var(–t2);margin-bottom:3px;display:flex;gap:6px;align-items:flex-start}
+
+/* DASHBOARD SLIDE — reuse app-wrap */
+
+/* KIDS PORTAL */
+.kids-dark{background:linear-gradient(145deg,#1A1A2E,#16213E,#0F3460);
+width:100%;height:100%;padding:24px;overflow-y:auto}
+.kids-greeting-title{font-family:var(–ff);font-size:28px;font-weight:800;
+background:linear-gradient(135deg,#FFD700,#FF8C00);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.k-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:760px;margin:0 auto 20px}
+.kt{border-radius:18px;padding:16px 8px;text-align:center;cursor:pointer;transition:all .2s cubic-bezier(.34,1.56,.64,1)}
+.kt:hover{transform:translateY(-4px) scale(1.03)}
+.kt-ic{font-size:32px;display:block;margin-bottom:6px}
+.kt-nm{font-size:11px;font-weight:700;color:white}
+.kt-sb{font-size:9px;color:rgba(255,255,255,.5);margin-top:1px}
+.kc1{background:linear-gradient(145deg,#FF6B6B,#C0392B)}.kc2{background:linear-gradient(145deg,#FFB347,#FF8C00)}
+.kc3{background:linear-gradient(145deg,#56CCF2,#2F80ED)}.kc4{background:linear-gradient(145deg,#6FCF97,#219653)}
+.kc5{background:linear-gradient(145deg,#BB6BD9,#9B51E0)}.kc6{background:linear-gradient(145deg,#F2994A,#F2C94C)}
+.xp-card{max-width:460px;margin:0 auto;background:rgba(255,255,255,.07);
+backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px 20px;text-align:center}
+.xp-num{font-size:26px;font-weight:700;color:#FFD700}
+.xp-bar{height:7px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;margin:8px 0 5px}
+.xp-fill{height:100%;background:linear-gradient(90deg,#FFD700,#FF8C00);border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.xp-sub{font-size:10px;color:rgba(255,255,255,.3)}
+/* Math game */
+.game-wrap{max-width:400px;margin:0 auto;background:rgba(255,255,255,.07);
+backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:24px;text-align:center}
+.gq{font-size:44px;font-weight:800;color:white;letter-spacing:-1px;margin-bottom:20px}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.gopt{padding:14px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.14);
+border-radius:13px;font-size:24px;font-weight:700;color:white;cursor:pointer;
+transition:all .2s cubic-bezier(.34,1.56,.64,1)}
+.gopt:hover{border-color:rgba(255,200,0,.6);background:rgba(255,200,0,.1);transform:scale(1.03)}
+.gopt.correct{border-color:var(–gr);background:var(–grL);color:var(–gr)}
+.gopt.wrong{border-color:var(–re);background:var(–reL);color:var(–re)}
+.gscore{font-size:12px;color:rgba(255,255,255,.4);margin-bottom:6px;font-weight:500}
+
+/* VIDEO PLAYLIST */
+.vp-slide{background:var(–bg);padding:32px 40px;display:block;overflow-y:auto}
+.vp-body{display:grid;grid-template-columns:1fr 320px;gap:18px;flex:1;margin-top:16px}
+.vp-main{display:flex;flex-direction:column}
+.yt-wrap{position:relative;padding-bottom:56.25%;border-radius:var(–r3);overflow:hidden;background:#000;box-shadow:var(–sh3)}
+.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.vp-now-playing{padding:12px 0;display:flex;align-items:flex-start;gap:12px}
+.vnp-thumb{width:44px;height:44px;border-radius:10px;background:var(–or);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.vnp-title{font-size:14px;font-weight:600;margin-bottom:3px}
+.vnp-sub{font-size:12px;color:var(–t2)}
+.vp-playlist{display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:100%}
+.vp-pl-head{font-size:12px;font-weight:700;color:var(–t2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.vitem{display:flex;gap:10px;padding:10px 12px;border-radius:var(–r2);cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.vitem:hover{background:rgba(0,0,0,0.04)}
+.vitem.playing{background:var(–orL);border-color:var(–or)}
+.vitem-thumb{width:52px;height:38px;border-radius:7px;background:var(–bg3);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;position:relative;overflow:hidden}
+.vitem-thumb img{width:100%;height:100%;object-fit:cover;display:none}
+.vitem-thumb img.loaded{display:block}
+.vitem-play-ic{position:absolute;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:12px;opacity:0;transition:opacity .15s}
+.vitem:hover .vitem-play-ic{opacity:1}
+.vitem.playing .vitem-play-ic{opacity:1;background:rgba(255,107,0,.3)}
+.vitem-info{flex:1;min-width:0}
+.vitem-title{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vitem-sub{font-size:10px;color:var(–t2);margin-top:2px}
+.vitem-dur{font-size:10px;color:var(–t3);margin-top:2px}
+.vitem-num{width:20px;font-size:11px;font-weight:600;color:var(–t3);flex-shrink:0;text-align:right}
+.vitem.playing .vitem-num,.vitem.playing .vitem-title{color:var(–or)}
+.auto-badge{background:var(–orL);color:var(–or);border-radius:10px;padding:2px 7px;font-size:9px;font-weight:700;margin-left:auto}
+
+/* STAKEHOLDER BENEFITS */
+.stake-slide{background:white;padding:36px 44px;display:block;overflow-y:auto}
+.stake-tabs{display:flex;gap:6px;background:var(–bg);padding:3px;border-radius:11px;width:fit-content;margin-bottom:20px}
+.stab{padding:7px 18px;border-radius:9px;border:none;font-family:var(–ff);font-size:13px;font-weight:500;
+color:var(–t2);cursor:pointer;transition:all .2s;background:transparent}
+.stab.active{background:white;color:var(–t1);font-weight:700;box-shadow:var(–sh0)}
+.stake-panel{display:none}.stake-panel.active{display:block}
+.benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.benefit-card{background:var(–bg);border-radius:var(–r3);padding:16px;display:flex;gap:12px;align-items:flex-start}
+.benefit-ic{font-size:24px;flex-shrink:0;margin-top:2px}
+.benefit-title{font-size:13px;font-weight:700;margin-bottom:4px}
+.benefit-desc{font-size:12px;color:var(–t2);line-height:1.5}
+.benefit-tag{margin-top:7px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;display:inline-block}
+
+/* SAVINGS SLIDE */
+.savings-slide{background:white;padding:40px 48px;display:block;overflow-y:auto}
+.savings-hero{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0}
+.saving-big{flex:1;min-width:220px;background:linear-gradient(135deg,#F0FFF4,#DCFCE7);border-radius:var(–r4);padding:18px;text-align:center;border:2px solid rgba(52,199,89,.2)}
+.saving-big-num{font-size:44px;font-weight:800;letter-spacing:-1.2px;color:#1D7A38}
+.saving-big-lbl{font-size:14px;font-weight:600;color:#1D7A38;margin-top:4px}
+.saving-big-sub{font-size:12px;color:var(–t2);margin-top:6px;line-height:1.4}
+.savings-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.sv{background:var(–bg);border-radius:var(–r3);padding:16px;text-align:center}
+.sv-num{font-size:28px;font-weight:800;letter-spacing:-.7px;margin-bottom:4px}
+.sv-lbl{font-size:11px;font-weight:600;color:var(–t2)}
+.sv-desc{font-size:10px;color:var(–t3);margin-top:4px;line-height:1.3}
+.revenue-bar{background:var(–bg);border-radius:var(–r3);padding:16px;margin-top:16px}
+.rb-head{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:10px}
+.rb-row{margin-bottom:10px}
+.rb-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.rb-nm{color:var(–t2)}.rb-val{font-weight:700}
+.rb-track{height:8px;background:var(–sep2);border-radius:4px;overflow:hidden}
+.rb-fill{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+
+/* AGENT PIPELINE */
+.agent-slide{background:var(–bg);padding:32px 40px;display:block;overflow-y:auto}
+.aflow{padding:4px 0;margin-top:14px}
+.aflow-inner{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px}
+.anode{background:white;border:1.5px solid var(–sep2);border-radius:var(–r3);
+padding:13px 14px;text-align:center;box-shadow:var(–sh0);transition:all .3s cubic-bezier(.4,0,.2,1)}
+.anode.run{border-color:var(–or);box-shadow:0 0 0 3px rgba(255,107,0,0.18),var(–sh1);transform:translateY(-2px)}
+.anode.done{border-color:var(–gr);background:var(–grL)}
+.an-ic{font-size:26px;margin-bottom:5px}
+.an-nm{font-size:11px;font-weight:700;margin-bottom:2px}
+.an-desc{font-size:10px;color:var(–t3);line-height:1.3}
+.an-st{margin-top:6px;font-size:9px;font-weight:700;padding:2px 7px;border-radius:9px;display:inline-block;background:rgba(0,0,0,0.06);color:var(–t3)}
+.anode.run .an-st{background:var(–orL);color:var(–or)}
+.anode.done .an-st{background:var(–grL);color:#1D7A38}
+.aarr{display:none}
+.aresult{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.ar{background:white;border-radius:var(–r2);padding:12px;text-align:center;box-shadow:var(–sh0)}
+.ar-v{font-size:18px;font-weight:700;letter-spacing:-.4px;margin-bottom:2px}
+.ar-l{font-size:10px;color:var(–t3);font-weight:500}
+
+/* CLOSING */
+.close-slide{background:white;display:block;overflow-y:auto;padding:32px 20px;text-align:center}
+.close-ic{font-size:64px;margin-bottom:18px;animation:floatApp 3s ease-in-out infinite}
+.close-feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;max-width:680px;margin:28px auto 36px}
+.cff{background:var(–bg);border-radius:var(–r3);padding:18px 14px;text-align:center;box-shadow:var(–sh0)}
+.cff-ic{font-size:26px;margin-bottom:8px}
+.cff-nm{font-size:12px;font-weight:700;margin-bottom:3px}
+.cff-v{font-size:11px;color:var(–t2)}
+.close-btns{display:flex;gap:12px;justify-content:center}
+
+/* WA PANEL */
+.wa-win{background:white;border-radius:var(–r4);overflow:hidden;box-shadow:var(–sh2);max-width:400px}
+.wa-hd{padding:12px 16px;background:#128C7E;display:flex;align-items:center;gap:9px}
+.wa-av{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:16px}
+.wa-hn{font-size:14px;font-weight:700;color:white}.wa-hs{font-size:11px;color:rgba(255,255,255,.65)}
+.wa-bd{padding:12px;background:#ECE5DD;min-height:160px;max-height:260px;overflow-y:auto}
+.wa-bbl{background:white;border-radius:11px;border-bottom-left-radius:2px;padding:9px 12px;margin-bottom:7px;max-width:90%;box-shadow:0 1px 2px rgba(0,0,0,.09)}
+.wa-frm{font-size:11px;font-weight:700;color:#128C7E;margin-bottom:2px}
+.wa-txt{font-size:12px;line-height:1.45;color:var(–t1)}
+.wa-tm{font-size:9px;color:#8E8E93;margin-top:4px;text-align:right}
+.wa-tg{display:inline-block;padding:1px 7px;border-radius:6px;font-size:9px;font-weight:700;margin-bottom:3px}
+.wa-tg-h{background:#FFE5E5;color:var(–re)}.wa-tg-f{background:#F0E5FF;color:var(–pu)}
+.wa-tg-w{background:#E5F8EE;color:#1D7A38}
+.wa-ft{padding:10px 12px;border-top:1px solid var(–sep);background:#F2F2F7;display:flex;gap:7px;flex-wrap:wrap}
+.wa-db{padding:7px 13px;background:#25D366;border:none;border-radius:16px;color:white;font-size:11px;font-weight:700;cursor:pointer;font-family:var(–ff);transition:all .2s}
+.wa-db:hover{background:#1DAA53}.wa-db.done{background:#E5E5EA;color:#8E8E93;cursor:default}
+
+/* TOAST */
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);padding:11px 20px;
+border-radius:24px;font-size:13px;font-weight:600;z-index:99999;box-shadow:var(–sh4);white-space:nowrap;
+animation:tin .4s cubic-bezier(.34,1.56,.64,1)}
+.t-ok{background:var(–gr);color:white}.t-err{background:var(–re);color:white}
+.t-info{background:var(–bl);color:white}.t-warn{background:var(–or2);color:white}
+@keyframes tin{from{transform:translateX(-50%) translateY(-16px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+
+/* VOICE CUE */
+
+50%{opacity:.35}}
+
+/* MOBILE */
+@media(max-width:768px){
+.ctrl{height:60px;padding:0 14px;gap:9px}
+.ctrl-name{font-size:11px;max-width:120px}
+.cbtn{height:36px;padding:0 14px}
+
+.slide{padding:16px !important}
+.hero-title{font-size:38px !important}
+.aim-slide{padding:20px !important}
+.g2,.g3,.g4,.col21{grid-template-columns:1fr !important}
+.g4{grid-template-columns:1fr 1fr !important}
+.stat-big-grid{grid-template-columns:1fr 1fr !important}
+.sol-grid{grid-template-columns:1fr 1fr !important}
+.notif-channels{grid-template-columns:1fr !important}
+.stake-slide{padding:20px !important}
+.benefit-grid{grid-template-columns:1fr !important}
+.savings-slide{padding:20px !important}
+.savings-hero{flex-direction:column !important}
+.savings-grid{grid-template-columns:1fr 1fr !important}
+.vp-body{grid-template-columns:1fr !important}
+.vp-playlist{max-height:200px !important}
+.k-grid{grid-template-columns:repeat(3,1fr) !important;gap:7px !important}
+.kt{padding:12px 6px !important}.kt-ic{font-size:26px !important}
+.app-side{display:none !important}
+.aflow-inner{grid-template-columns:1fr 1fr !important;gap:8px !important}
+.anode{padding:10px !important}
+.aresult{grid-template-columns:1fr 1fr !important}
+.close-feat-grid{grid-template-columns:1fr 1fr !important}
+.ba-grid{grid-template-columns:1fr !important}
+.h1{font-size:34px !important}.h2{font-size:26px !important}
+.hero-stats{gap:24px !important}.hstat-v{font-size:28px !important}
+.hero-chips{gap:5px !important}.chip{font-size:11px !important;padding:5px 9px !important}
+.aresult .g5{grid-template-columns:1fr 1fr !important}
+table{min-width:420px}.tbl{overflow-x:auto}
+.g5{grid-template-columns:1fr 1fr !important}
+.stake-tabs{flex-wrap:wrap}
+/* New slides mobile */
+.mile-grid{grid-template-columns:1fr !important}
+.calc-hero{grid-template-columns:1fr !important}
+.ct-head,.ct-row{grid-template-columns:1.5fr 1fr 1fr !important}
+.ct-head span:nth-child(4),.ct-head span:nth-child(5),
+.ct-row span:nth-child(4),.ct-row span:nth-child(5){display:none}
+.pending-box{grid-template-columns:1fr 1fr !important}
+.lib-grid{grid-template-columns:1fr !important}
+.calc-slide,.mile-slide,.lib-slide{padding:20px !important}
+}
+
+/* ── MILESTONES SLIDE ──────────────────────────────── */
+.mile-slide{background:white;padding:36px 44px;display:block;overflow-y:auto}
+.mile-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.mile-card{border-radius:var(–r4);padding:20px;box-shadow:var(–sh1)}
+.mile-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.mile-ic{font-size:28px}
+.mile-title{font-size:15px;font-weight:700}
+.mile-list{display:flex;flex-direction:column;gap:8px}
+.mile-row{display:flex;gap:10px;font-size:13px;line-height:1.4;align-items:flex-start;
+padding:8px 10px;border-radius:var(–r2)}
+.mile-done{background:rgba(52,199,89,0.08)}.mile-todo{background:rgba(0,0,0,0.03)}
+.mile-dot{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;
+justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px}
+.mile-done .mile-dot{background:var(–gr);color:white}
+.mile-todo .mile-dot{background:rgba(0,0,0,0.1);color:var(–t3)}
+.mile-text{flex:1;color:var(–t2)}
+.mile-done .mile-text{color:var(–t1)}
+
+/* ── SAVINGS CALCULATOR ────────────────────────────── */
+.calc-slide{background:var(–bg);padding:36px 44px;display:block;overflow-y:auto}
+.calc-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.ch{background:white;border-radius:var(–r4);padding:20px;text-align:center;box-shadow:var(–sh1);position:relative;overflow:hidden}
+.ch::before{content:’’;position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(–r4) var(–r4) 0 0}
+.ch-gr::before{background:var(–gr)}.ch-bl::before{background:var(–bl)}.ch-or::before{background:var(–or)}
+.ch-re::before{background:var(–re)}.ch-pu::before{background:var(–pu)}
+.ch-num{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1;margin-bottom:5px}
+.ch-lbl{font-size:12px;font-weight:700;margin-bottom:4px}
+.ch-sub{font-size:11px;color:var(–t2);line-height:1.4}
+.calc-table{background:white;border-radius:var(–r4);box-shadow:var(–sh1);overflow:hidden;margin-top:14px}
+.ct-head{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:0;
+background:var(–bg);border-bottom:1px solid var(–sep)}
+.ct-head span,.ct-row span{padding:10px 14px;font-size:11px;font-weight:600;color:var(–t2);
+text-transform:uppercase;letter-spacing:.04em}
+.ct-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;
+border-bottom:1px solid rgba(60,60,67,0.06)}
+.ct-row:last-child{border:none}
+.ct-row span{font-size:13px;font-weight:400;color:var(–t1);padding:11px 14px}
+.ct-row span:first-child{font-weight:600}
+.ct-row.highlight{background:rgba(52,199,89,0.06)}
+.ct-row.highlight span{color:#1D7A38;font-weight:700}
+.pending-box{background:linear-gradient(135deg,#FFF7ED,#FFEDD5);border:2px solid rgba(255,107,0,.2);
+border-radius:var(–r4);padding:20px;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pb-item{text-align:center}
+.pb-num{font-size:30px;font-weight:800;letter-spacing:-.8px;color:var(–or);margin-bottom:4px}
+.pb-lbl{font-size:12px;font-weight:600;color:var(–or2);margin-bottom:3px}
+.pb-sub{font-size:11px;color:var(–t2);line-height:1.4}
+
+/* ── PERSONALISED LIBRARY ────────────────────────── */
+.lib-slide{background:var(–bg);padding:32px 40px;display:block;overflow-y:auto}
+.lib-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.lib-left{display:flex;flex-direction:column;gap:14px}
+.lib-right{display:flex;flex-direction:column;gap:14px}
+.lib-card{background:white;border-radius:var(–r4);box-shadow:var(–sh1);overflow:hidden}
+.lib-card-head{padding:14px 16px;border-bottom:1px solid var(–sep);display:flex;align-items:center;gap:8px}
+.lib-card-head h3{font-size:14px;font-weight:700}
+.lib-card-body{padding:14px 16px}
+.lib-subj{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.lib-subj-ic{font-size:20px;flex-shrink:0}
+.lib-subj-info{flex:1}
+.lib-subj-name{font-size:13px;font-weight:600;margin-bottom:3px}
+.lib-subj-bar{height:5px;background:var(–bg);border-radius:3px;overflow:hidden}
+.lib-subj-fill{height:100%;border-radius:3px}
+.lib-subj-score{font-size:12px;font-weight:700;flex-shrink:0}
+.lib-vid{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(60,60,67,0.06);align-items:center}
+.lib-vid:last-child{border:none;padding-bottom:0}
+.lib-vid-thumb{width:56px;height:40px;border-radius:8px;background:var(–bg);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;position:relative;overflow:hidden}
+.lib-vid-thumb img{width:100%;height:100%;object-fit:cover}
+.lib-vid-title{font-size:12px;font-weight:600;margin-bottom:2px}
+.lib-vid-sub{font-size:11px;color:var(–t2)}
+.lib-vid-tag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:6px;margin-top:3px;display:inline-block}
+.helping-hand{background:linear-gradient(135deg,#F0F9FF,#E0F2FE);border:2px solid rgba(0,122,255,.15);
+border-radius:var(–r4);padding:18px;margin-top:0}
+.hh-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.hh-title{font-size:14px;font-weight:700;color:var(–bl)}
+.hh-item{display:flex;gap:9px;margin-bottom:8px;font-size:12px;align-items:flex-start;color:var(–t2)}
+.hh-item span:first-child{flex-shrink:0;font-size:16px}
+
+/* ── 15-SEC OPENING COUNTDOWN ─────────────────── */
+#openingOverlay{
+position:fixed;inset:0;z-index:99998;
+background:linear-gradient(160deg,#1A1A1A 0%,#0A0A0A 100%);
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:16px;transition:opacity .8s ease;
+}
+#openingOverlay.fade{opacity:0;pointer-events:none}
+.oo-logo{width:80px;height:80px;background:linear-gradient(140deg,#FF9A45,#FF6B00,#CC3300);
+border-radius:20px;display:flex;align-items:center;justify-content:center;
+font-size:36px;font-weight:800;color:white;font-family:-apple-system,sans-serif;
+box-shadow:0 12px 40px rgba(255,107,0,0.4);margin-bottom:8px}
+.oo-title{font-size:28px;font-weight:800;letter-spacing:-0.8px;color:white;
+font-family:-apple-system,sans-serif}
+.oo-title span{color:#FF6B00}
+.oo-sub{font-size:14px;color:rgba(255,255,255,0.45);font-family:-apple-system,sans-serif;
+font-weight:400;letter-spacing:0.3px}
+.oo-ring{position:relative;width:90px;height:90px;margin-top:8px}
+.oo-ring svg{transform:rotate(-90deg)}
+.oo-ring circle{fill:none;stroke:rgba(255,255,255,0.1);stroke-width:4}
+.oo-ring circle.progress{stroke:#FF6B00;stroke-linecap:round;
+stroke-dasharray:251.3;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.oo-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+font-size:34px;font-weight:900;color:white;font-family:-apple-system,sans-serif;letter-spacing:-1px}
+.oo-hint{font-size:12px;color:rgba(255,255,255,0.3);font-family:-apple-system,sans-serif;
+font-weight:500;letter-spacing:0.5px;margin-top:4px}
+.oo-skip{padding:8px 20px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+border-radius:20px;color:rgba(255,255,255,0.5);font-size:12px;font-weight:500;
+cursor:pointer;font-family:-apple-system,sans-serif;margin-top:8px;
+transition:all .2s}
+.oo-skip:hover{background:rgba(255,255,255,0.15);color:white}
+
+</style>
+</head>
+<body>
+
+<div id="openingOverlay">
+  <div class="oo-logo">వి</div>
+  <div class="oo-title">TG<span>VVK</span></div>
+  <div class="oo-sub">Telangana Vidya Vikasa Kranthi · Platform Vision 2026</div>
+  <div class="oo-ring">
+    <svg width="90" height="90" viewBox="0 0 90 90">
+      <circle cx="45" cy="45" r="40"/>
+      <circle cx="45" cy="45" r="40" class="progress" id="ooCircle"/>
+    </svg>
+    <div class="oo-num" id="ooNum">15</div>
+  </div>
+  <div class="oo-hint">Recording starts in — prepare your microphone</div>
+  <button class="oo-skip" onclick="skipCountdown()">Tap to begin →</button>
+</div>
+
+<span id="vcTxt">Introduction</span></div>
+
+<!-- ═══════════════════════════════════════════════════
+  SLIDES  (15 total)
+══════════════════════════════════════════════════════ -->
+
+<!-- S0: HERO ──────────────────────────────────────── -->
+
+<div class="slide active hero-bg" id="s0">
+  <div>
+    <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--or);margin-bottom:14px">Platform Vision 2026</div>
+    <div class="hero-app-ic">వి</div>
+    <div class="hero-title">TG<span>VVK</span></div>
+    <div style="font-size:20px;font-weight:300;color:var(--t2);margin-bottom:4px;letter-spacing:-.3px">Telangana Vidya Vikasa Kranthi</div>
+    <div style="font-size:14px;color:var(--t3);margin-bottom:28px">తెలంగాణ విద్యా వికాస క్రాంతి</div>
+    <div class="hero-chips">
+      <span class="chip chip-or">🤖 AI-Powered Monitoring</span>
+      <span class="chip chip-bl">🔮 Dropout Prediction</span>
+      <span class="chip chip-gr">✅ Attendance Tracking</span>
+      <span class="chip chip-pu">🧠 Knowledge Agents</span>
+      <span class="chip chip-re">🍱 Meal Fraud Detection</span>
+      <span class="chip chip-in">💬 Multi-Channel Alerts</span>
+      <span class="chip chip-te">📺 Embedded Learning</span>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hstat-v">7</div><div class="hstat-l">Phases</div></div>
+      <div><div class="hstat-v">30+</div><div class="hstat-l">API Endpoints</div></div>
+      <div><div class="hstat-v">5</div><div class="hstat-l">User Roles</div></div>
+      <div><div class="hstat-v">6</div><div class="hstat-l">AI Agents</div></div>
+      <div><div class="hstat-v">₹850Cr</div><div class="hstat-l">Protected Budget</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S1: AIM ────────────────────────────────────────── -->
+
+<div class="slide aim-slide" id="s1">
+  <div class="aim-left">
+    <div class="aim-tag">Our Aim</div>
+    <div class="h2" style="margin-bottom:16px">One platform to monitor, predict, protect, and educate — every child in Telangana.</div>
+    <div class="body1" style="max-width:460px">TGVVK connects every stakeholder — Student, Teacher, Principal, District Officer, and Government — in a single real-time intelligence system. No child falls through the cracks. No rupee is misused.</div>
+    <div style="margin-top:28px;display:flex;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--or)"><span style="font-size:20px">🎯</span>Zero dropout undetected</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#1D7A38"><span style="font-size:20px">🛡️</span>Zero meal fraud unpunished</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--bl)"><span style="font-size:20px">📡</span>Zero teacher without digital tools</div>
+    </div>
+  </div>
+  <div class="aim-right">
+    <div class="aim-item"><div class="aim-ic">👁️</div><div><div class="aim-title">Real-Time Monitoring</div><div class="aim-desc">Every attendance mark, every meal served, every alert — visible to the right person instantly</div></div></div>
+    <div class="aim-item"><div class="aim-ic">🤖</div><div><div class="aim-title">AI-Driven Decisions</div><div class="aim-desc">Six agents process student data automatically — no manual analysis required</div></div></div>
+    <div class="aim-item"><div class="aim-ic">📲</div><div><div class="aim-title">Instant Notifications</div><div class="aim-desc">Parents, teachers, principals, and education authorities — all notified via their preferred channel</div></div></div>
+    <div class="aim-item"><div class="aim-ic">📚</div><div><div class="aim-title">Personalised Learning</div><div class="aim-desc">Each student gets YouTube videos and DIKSHA content matched to their exact weak subjects and class</div></div></div>
+    <div class="aim-item"><div class="aim-ic">💰</div><div><div class="aim-title">Revenue Protection</div><div class="aim-desc">Stop meal fraud and optimise resource allocation across all 33 Telangana districts</div></div></div>
+  </div>
+</div>
+
+<!-- S2: STATE OF GOVT SCHOOLS TODAY ───────────────── -->
+
+<div class="slide" id="s2" style="background:var(--bg);padding:40px 48px;display:block;overflow-y:auto">
+  <div class="eyebrow">The Reality Today</div>
+  <div class="h2 mb12">Government school data — Telangana</div>
+  <div class="body2 mb20">These numbers represent real children, real teachers, and real budget — all underserved by paper-based systems.</div>
+  <div class="stat-big-grid mb24">
+    <div class="sbig"><div class="sbig-num" style="color:var(--re)">62%</div><div class="sbig-lbl">Dropout Rate</div><div class="sbig-desc">Students leaving before Class 8 — no early warning</div></div>
+    <div class="sbig"><div class="sbig-num" style="color:var(--or)">₹850Cr</div><div class="sbig-lbl">MDM Budget Risk</div><div class="sbig-desc">Mid-Day Meal funds at risk of fraud annually</div></div>
+    <div class="sbig"><div class="sbig-num" style="color:var(--bl)">26,000+</div><div class="sbig-lbl">Govt Schools</div><div class="sbig-desc">Across 33 districts — none digitally connected</div></div>
+    <div class="sbig"><div class="sbig-num" style="color:var(--pu)">0</div><div class="sbig-lbl">Real-Time Tools</div><div class="sbig-desc">Teachers still using paper attendance registers</div></div>
+  </div>
+  <div class="g2">
+    <div class="card card-p">
+      <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--re)">📋 Daily pain points for teachers</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:9px;font-size:12px;color:var(--t2);align-items:flex-start"><span>❌</span><span>Fill paper registers for 40+ students every morning</span></div>
+        <div style="display:flex;gap:9px;font-size:12px;color:var(--t2);align-items:flex-start"><span>❌</span><span>Manually compile monthly reports for the DEO</span></div>
+        <div style="display:flex;gap:9px;font-size:12px;color:var(--t2);align-items:flex-start"><span>❌</span><span>No visibility into which students are at dropout risk</span></div>
+        <div style="display:flex;gap:9px;font-size:12px;color:var(--t2);align-items:flex-start"><span>❌</span><span>No digital learning content library to recommend</span></div>
+        <div style="display:flex;gap:9px;font-size:12px;color:var(--t2);align-items:flex-start"><span>❌</span><span>Parent communication is entirely informal and manual</span></div>
+      </div>
+    </div>
+    <div class="card card-p">
+      <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--re)">📋 Daily pain points for district officers</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:9px;font-size:12px;color:var(--t2);align-items:flex-start"><span>❌</span><span>Receive attendance data weeks late — by post or WhatsApp group</span></div>
+        <div style="display:flex;gap:9px;font-size:12px;color:var(--t2);align-items:flex-start"><span>❌</span><span>No way to identify dropout risks before they happen</span></div>
+        <div style="display:flex;gap:9px;font-size:12px;color:var(--t2);align-items:flex-start"><span>❌</span><span>Meal fraud discovered only during annual audits</span></div>
+        <div style="display:flex;gap:9px;font-size:12px;color:var(--t2);align-items:flex-start"><span>❌</span><span>No aggregated view across schools — rely on phone calls</span></div>
+        <div style="display:flex;gap:9px;font-size:12px;color:var(--t2);align-items:flex-start"><span>❌</span><span>Reports to higher authorities compiled manually in Excel</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S3: BEFORE / AFTER ─────────────────────────────── -->
+
+<div class="slide ba-slide" id="s3">
+  <div class="eyebrow">Transformation</div>
+  <div class="h2">Before TGVVK → After TGVVK</div>
+  <div class="ba-grid">
+    <div class="ba-col ba-before card">
+      <div class="ba-head">❌ Before — Manual, Blind, Reactive</div>
+      <div class="ba-list">
+        <div class="ba-row"><span class="ba-ic">📋</span><div class="ba-text">Paper attendance registers — data available weeks later. Dropout noticed only after student leaves.</div></div>
+        <div class="ba-row"><span class="ba-ic">🍱</span><div class="ba-text">Meal records and attendance never cross-referenced. Fraud goes undetected until annual audit.</div></div>
+        <div class="ba-row"><span class="ba-ic">📞</span><div class="ba-text">Parent communication via WhatsApp groups — informal, undocumented, inconsistent.</div></div>
+        <div class="ba-row"><span class="ba-ic">📊</span><div class="ba-text">No risk scoring. No prediction. District officers learn about problems from newspaper reports.</div></div>
+        <div class="ba-row"><span class="ba-ic">📚</span><div class="ba-text">No personalised content. Every student gets the same textbook — weak students fall further behind.</div></div>
+        <div class="ba-row"><span class="ba-ic">🏛️</span><div class="ba-text">Higher education authorities get monthly reports in PDF. No real-time dashboard. No accountability trail.</div></div>
+        <div class="ba-row"><span class="ba-ic">💸</span><div class="ba-text">Budget allocated blindly — high-risk schools get the same resources as well-performing schools.</div></div>
+      </div>
+    </div>
+    <div class="ba-col ba-after card">
+      <div class="ba-head">✅ After — Digital, Predictive, Proactive</div>
+      <div class="ba-list">
+        <div class="ba-row"><span class="ba-ic">📱</span><div class="ba-text">Teacher marks attendance on phone in 10 seconds. Risk recalculates instantly. Alert auto-created.</div></div>
+        <div class="ba-row"><span class="ba-ic">🤖</span><div class="ba-text">AI agent cross-checks meals vs attendance daily. Fraud flagged within 24 hours. Alert sent to principal.</div></div>
+        <div class="ba-row"><span class="ba-ic">💬</span><div class="ba-text">Parents notified via WhatsApp with child's photo, attendance %, and action required. All tracked.</div></div>
+        <div class="ba-row"><span class="ba-ic">🔮</span><div class="ba-text">30-day dropout probability computed for every student. Intervention triggered before student leaves.</div></div>
+        <div class="ba-row"><span class="ba-ic">📺</span><div class="ba-text">Each student gets personalised YouTube + DIKSHA content for their exact weak subjects and class level.</div></div>
+        <div class="ba-row"><span class="ba-ic">📡</span><div class="ba-text">Education authority gets live state-level dashboard. Every school visible. Every alert auditable.</div></div>
+        <div class="ba-row"><span class="ba-ic">💰</span><div class="ba-text">Budget decisions driven by risk data — high-risk schools get more teachers, resources, and attention.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S4: NOTIFICATION FLOWS ─────────────────────────── -->
+
+<div class="slide notif-slide" id="s4">
+  <div class="eyebrow">Multi-Channel Alert System</div>
+  <div class="h2 mb8">The right person. The right alert. The right time.</div>
+  <div class="body2 mb16">Every risk event triggers an automated cascade — from detection to resolution. No manual follow-up required.</div>
+  <!-- Alert flow diagram -->
+  <div class="notif-flow mb20">
+    <div class="nf-node"><div class="nf-circle" style="background:var(--orL)">⚡</div><div class="nf-name" style="color:var(--or)">Risk Detected</div><div class="nf-sub">AI Agent flags HIGH attendance or meal fraud</div></div>
+    <div class="nf-arr"><div class="nf-arr-line"></div><div class="nf-arr-head">→</div><div class="nf-arr-lbl">instant</div></div>
+    <div class="nf-node"><div class="nf-circle" style="background:#E8F5E9">👨‍🏫</div><div class="nf-name">Teacher</div><div class="nf-sub">Dashboard alert + push notification</div></div>
+    <div class="nf-arr"><div class="nf-arr-line"></div><div class="nf-arr-head">→</div><div class="nf-arr-lbl">same time</div></div>
+    <div class="nf-node"><div class="nf-circle" style="background:var(--orL)">👨‍👩‍👧</div><div class="nf-name">Parents</div><div class="nf-sub">WhatsApp message with attendance % and action</div></div>
+    <div class="nf-arr"><div class="nf-arr-line"></div><div class="nf-arr-head">→</div><div class="nf-arr-lbl">same time</div></div>
+    <div class="nf-node"><div class="nf-circle" style="background:var(--puL)">🏫</div><div class="nf-name">Principal</div><div class="nf-sub">School dashboard + fraud alerts flagged</div></div>
+    <div class="nf-arr"><div class="nf-arr-line"></div><div class="nf-arr-head">→</div><div class="nf-arr-lbl">same time</div></div>
+    <div class="nf-node"><div class="nf-circle" style="background:var(--blL)">🗺️</div><div class="nf-name">District Officer</div><div class="nf-sub">District dashboard with aggregated risk view</div></div>
+    <div class="nf-arr"><div class="nf-arr-line"></div><div class="nf-arr-head">→</div><div class="nf-arr-lbl">same time</div></div>
+    <div class="nf-node"><div class="nf-circle" style="background:var(--inL)">🏛️</div><div class="nf-name">Education Authority</div><div class="nf-sub">State-level live dashboard and audit trail</div></div>
+  </div>
+  <div class="notif-channels">
+    <div class="nc-card active">
+      <div class="nc-head"><span class="nc-ic">💬</span><div><div class="nc-title">WhatsApp</div></div></div>
+      <div class="nc-who">→ Parents & Guardians</div>
+      <div class="nc-item"><span>📍</span><span>Child's name, class, attendance percentage</span></div>
+      <div class="nc-item"><span>⚠️</span><span>Risk level and recommended action</span></div>
+      <div class="nc-item"><span>📞</span><span>School contact and helpline number</span></div>
+      <div class="nc-item"><span>✅</span><span>"Mark Acknowledged" button tracked in system</span></div>
+    </div>
+    <div class="nc-card">
+      <div class="nc-head"><span class="nc-ic">📊</span><div><div class="nc-title">Live Dashboard</div></div></div>
+      <div class="nc-who">→ Teachers, Principals, District, Authority</div>
+      <div class="nc-item"><span>🔴</span><span>High-risk students surfaced immediately</span></div>
+      <div class="nc-item"><span>🍱</span><span>Meal fraud flagged with evidence trail</span></div>
+      <div class="nc-item"><span>📈</span><span>Attendance trends, XP progress, leaderboard</span></div>
+      <div class="nc-item"><span>📥</span><span>Export reports to PDF for authority submissions</span></div>
+    </div>
+    <div class="nc-card">
+      <div class="nc-head"><span class="nc-ic">🤖</span><div><div class="nc-title">AI Agent Reports</div></div></div>
+      <div class="nc-who">→ Higher Education Authorities</div>
+      <div class="nc-item"><span>🏛️</span><span>State-level aggregated dropout risk score</span></div>
+      <div class="nc-item"><span>💰</span><span>Fraud amount detected by district and school</span></div>
+      <div class="nc-item"><span>📡</span><span>Batch agent runs nightly — auto report generated</span></div>
+      <div class="nc-item"><span>🔍</span><span>Full audit trail — every alert, action, resolution</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S5: ADMIN DASHBOARD ─────────────────────────────── -->
+
+<div class="slide" id="s5" style="padding:0">
+  <div class="app-wrap">
+    <div class="app-bar">
+      <div class="app-logo-ic">వి</div>
+      <div class="app-logo-nm">TG<span>VVK</span></div>
+      <div class="app-sp"></div>
+      <span class="app-pill pill-a">Admin</span>
+      <span class="app-u">admin · Hyderabad</span>
+      <button class="app-signout">Sign Out</button>
+    </div>
+    <div class="app-body">
+      <div class="app-side">
+        <div class="side-sec"><div class="side-lbl">Overview</div>
+          <div class="srow sel"><span class="srow-ic">📊</span>Dashboard</div>
+          <div class="srow"><span class="srow-ic">🗺️</span>Districts</div>
+        </div>
+        <div class="side-sec"><div class="side-lbl">Students</div>
+          <div class="srow"><span class="srow-ic">🧑‍🎓</span>All Students</div>
+          <div class="srow"><span class="srow-ic">✅</span>Attendance</div>
+          <div class="srow"><span class="srow-ic">🍱</span>Meals & Fraud</div>
+        </div>
+        <div class="side-sec"><div class="side-lbl">Intelligence</div>
+          <div class="srow"><span class="srow-ic">🤖</span>AI Agents</div>
+          <div class="srow"><span class="srow-ic">🔮</span>Predictions</div>
+          <div class="srow"><span class="srow-ic">🚨</span>Alerts<span class="srow-badge">3</span></div>
+          <div class="srow"><span class="srow-ic">💬</span>Notifications</div>
+        </div>
+        <div class="side-sec"><div class="side-lbl">Reports</div>
+          <div class="srow"><span class="srow-ic">📈</span>Analytics</div>
+          <div class="srow"><span class="srow-ic">🏛️</span>Authority Report</div>
+        </div>
+      </div>
+      <div class="app-cnt">
+        <div style="margin-bottom:16px"><div style="font-size:20px;font-weight:700;letter-spacing:-.4px">Good morning, Admin</div><div style="font-size:13px;color:var(--t2);margin-top:2px">Live data · All 3 schools · Updated just now</div></div>
+        <div class="g5 mb16">
+          <div class="sw"><div class="sw-lbl">Students</div><div class="sw-val" style="color:var(--or)">7</div><div class="sw-sub">Enrolled</div><div class="sw-glow" style="background:var(--or)"></div></div>
+          <div class="sw"><div class="sw-lbl">High Risk</div><div class="sw-val" style="color:var(--re)">2</div><div class="sw-sub">Below 60%</div><div class="sw-glow" style="background:var(--re)"></div></div>
+          <div class="sw"><div class="sw-lbl">Open Alerts</div><div class="sw-val" style="color:var(--re)">3</div><div class="sw-sub">Action needed</div><div class="sw-glow" style="background:var(--re)"></div></div>
+          <div class="sw"><div class="sw-lbl">Fraud Flags</div><div class="sw-val" style="color:var(--pu)">1</div><div class="sw-sub">This month</div><div class="sw-glow" style="background:var(--pu)"></div></div>
+          <div class="sw"><div class="sw-lbl">Avg Attendance</div><div class="sw-val" style="color:var(--gr)">70%</div><div class="sw-sub">All schools</div><div class="sw-glow" style="background:var(--gr)"></div></div>
+        </div>
+        <div class="g2 mb16">
+          <!-- Pure CSS Donut Chart — no external lib, works on all devices -->
+          <div class="cc">
+            <div class="cc-lbl">Dropout Risk Distribution</div>
+            <div style="display:flex;align-items:center;gap:20px;padding:8px 0">
+              <div style="position:relative;width:110px;height:110px;flex-shrink:0">
+                <svg viewBox="0 0 36 36" style="width:110px;height:110px;transform:rotate(-90deg)">
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#E5E5EA" stroke-width="3.5"/>
+                  <!-- LOW: 57% green -->
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#34C759" stroke-width="3.5"
+                    stroke-dasharray="35.8 64.2" stroke-dashoffset="0"/>
+                  <!-- MEDIUM: 14% orange -->
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#FF9500" stroke-width="3.5"
+                    stroke-dasharray="8.8 91.2" stroke-dashoffset="-35.8"/>
+                  <!-- HIGH: 29% red -->
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#FF3B30" stroke-width="3.5"
+                    stroke-dasharray="18.2 81.8" stroke-dashoffset="-44.6"/>
+                </svg>
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                  <div style="font-size:18px;font-weight:800;color:#1C1C1E">7</div>
+                  <div style="font-size:10px;color:#AEAEB2">students</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div style="width:10px;height:10px;border-radius:3px;background:#FF3B30;flex-shrink:0"></div>
+                  <div style="font-size:13px;font-weight:600;color:#1C1C1E">High Risk <span style="color:#FF3B30">2</span></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div style="width:10px;height:10px;border-radius:3px;background:#FF9500;flex-shrink:0"></div>
+                  <div style="font-size:13px;font-weight:600;color:#1C1C1E">Medium <span style="color:#FF9500">1</span></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div style="width:10px;height:10px;border-radius:3px;background:#34C759;flex-shrink:0"></div>
+                  <div style="font-size:13px;font-weight:600;color:#1C1C1E">Low Risk <span style="color:#34C759">4</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Pure CSS Bar Chart -->
+          <div class="cc">
+            <div class="cc-lbl">Attendance by Student</div>
+            <div style="display:flex;flex-direction:column;gap:6px;padding:4px 0">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="font-size:11px;color:#636366;width:52px;flex-shrink:0;text-align:right">Ravi</div>
+                <div style="flex:1;height:18px;background:#F2F2F7;border-radius:4px;overflow:hidden">
+                  <div style="height:100%;width:45%;background:#FF3B30;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:4px">
+                    <span style="font-size:10px;font-weight:700;color:white">45%</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="font-size:11px;color:#636366;width:52px;flex-shrink:0;text-align:right">Lakshmi</div>
+                <div style="flex:1;height:18px;background:#F2F2F7;border-radius:4px;overflow:hidden">
+                  <div style="height:100%;width:68%;background:#FF9500;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:4px">
+                    <span style="font-size:10px;font-weight:700;color:white">68%</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="font-size:11px;color:#636366;width:52px;flex-shrink:0;text-align:right">Arjun</div>
+                <div style="flex:1;height:18px;background:#F2F2F7;border-radius:4px;overflow:hidden">
+                  <div style="height:100%;width:82%;background:#34C759;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:4px">
+                    <span style="font-size:10px;font-weight:700;color:white">82%</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="font-size:11px;color:#636366;width:52px;flex-shrink:0;text-align:right">Priya</div>
+                <div style="flex:1;height:18px;background:#F2F2F7;border-radius:4px;overflow:hidden">
+                  <div style="height:100%;width:55%;background:#FF3B30;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:4px">
+                    <span style="font-size:10px;font-weight:700;color:white">55%</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="font-size:11px;color:#636366;width:52px;flex-shrink:0;text-align:right">Suresh</div>
+                <div style="flex:1;height:18px;background:#F2F2F7;border-radius:4px;overflow:hidden">
+                  <div style="height:100%;width:78%;background:#34C759;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:4px">
+                    <span style="font-size:10px;font-weight:700;color:white">78%</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="font-size:11px;color:#636366;width:52px;flex-shrink:0;text-align:right">Kiran</div>
+                <div style="flex:1;height:18px;background:#F2F2F7;border-radius:4px;overflow:hidden">
+                  <div style="height:100%;width:90%;background:#34C759;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:4px">
+                    <span style="font-size:10px;font-weight:700;color:white">90%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tbl">
+          <div class="card-h card-h-row"><h3>High & Medium Risk</h3><span style="font-size:12px;font-weight:600;color:var(--re)">3 students monitored</span></div>
+          <table><thead><tr><th>Name</th><th>Class</th><th>School</th><th>Attendance</th><th>Risk</th><th>Dropout Prob.</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ravi Kumar</strong></td><td>Class 2</td><td>ZPHS Rampur</td><td><div class="pbar"><div class="pbar-f" style="width:45%;background:var(--re)"></div></div>45%</td><td><span class="badge bH">HIGH</span></td><td style="font-weight:700;color:var(--re)">77%</td></tr>
+            <tr><td><strong>Priya Sharma</strong></td><td>Class 3</td><td>ZPHS Lakshmipur</td><td><div class="pbar"><div class="pbar-f" style="width:55%;background:var(--re)"></div></div>55%</td><td><span class="badge bH">HIGH</span></td><td style="font-weight:700;color:var(--re)">65%</td></tr>
+            <tr><td><strong>Lakshmi Devi</strong></td><td>Class 7</td><td>ZPHS Rampur</td><td><div class="pbar"><div class="pbar-f" style="width:68%;background:var(--or2)"></div></div>68%</td><td><span class="badge bM">MEDIUM</span></td><td style="font-weight:700;color:var(--or2)">45%</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S6: KIDS PORTAL ────────────────────────────────── -->
+
+<div class="slide" id="s6" style="padding:0">
+  <div class="kids-dark">
+    <div style="text-align:center;margin-bottom:20px;padding-top:8px">
+      <div style="font-size:11px;font-weight:700;color:rgba(255,200,0,.6);text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px">Student Portal · Class 2</div>
+      <div class="kids-greeting-title">నమస్కారం Ravi! 🌟</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.4);margin-top:4px">320 stars · Class 2 · 45% attendance · 3 day streak 🔥</div>
+    </div>
+    <div style="max-width:760px;margin:0 auto">
+      <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.4);text-align:center;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">Choose your subject</div>
+      <div class="k-grid mb20">
+        <div class="kt kc1" onclick="kTap('Maths')"><span class="kt-ic">🔢</span><div class="kt-nm">Maths</div><div class="kt-sb">Numbers</div></div>
+        <div class="kt kc2" onclick="kTap('Telugu')"><span class="kt-ic">📝</span><div class="kt-nm">Telugu</div><div class="kt-sb">Aksharalu</div></div>
+        <div class="kt kc3" onclick="kTap('English')"><span class="kt-ic">🔤</span><div class="kt-nm">English</div><div class="kt-sb">ABCD Songs</div></div>
+        <div class="kt kc4" onclick="kTap('EVS')"><span class="kt-ic">🌿</span><div class="kt-nm">EVS</div><div class="kt-sb">Animals</div></div>
+        <div class="kt kc5" onclick="kTap('Stories')"><span class="kt-ic">📖</span><div class="kt-nm">Stories</div><div class="kt-sb">Panchatantra</div></div>
+        <div class="kt kc6" onclick="launchGame()"><span class="kt-ic">🎮</span><div class="kt-nm">Games</div><div class="kt-sb">Play & Learn</div></div>
+      </div>
+      <div id="gameBox" style="display:none;margin-bottom:18px">
+        <div class="game-wrap">
+          <div class="gscore" id="gsc">Score: 0 / 0</div>
+          <div class="gq" id="gq">7 × 8 = ?</div>
+          <div class="gopts">
+            <div class="gopt" id="go0" onclick="ga(0)">48</div>
+            <div class="gopt" id="go1" onclick="ga(1)">56</div>
+            <div class="gopt" id="go2" onclick="ga(2)">63</div>
+            <div class="gopt" id="go3" onclick="ga(3)">54</div>
+          </div>
+        </div>
+      </div>
+      <div class="xp-card">
+        <div class="xp-num">⭐ 320 Stars</div>
+        <div class="xp-bar"><div class="xp-fill" id="xpF" style="width:16%"></div></div>
+        <div class="xp-sub">320 / 2000 to Level 2 — earn stars by watching videos and playing games every day!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S7: VIDEO PLAYLIST ──────────────────────────────── -->
+
+<div class="slide" id="s7" style="background:var(--bg);padding:20px;display:block;overflow-y:auto">
+  <div class="eyebrow">Phase 6 · Knowledge System · Embedded Learning</div>
+  <div class="h3" style="margin-bottom:4px">Personalised Video Playlist</div>
+  <div style="font-size:13px;color:var(--t2);margin-bottom:16px">Videos matched to each student's weak subjects and class level · Auto-plays one after another · No redirect to YouTube</div>
+
+  <!-- NOW PLAYING — static demo of what the player looks like -->
+
+  <div style="background:white;border-radius:14px;overflow:hidden;box-shadow:var(--sh2);margin-bottom:14px">
+    <!-- Fake player UI showing what a playing video looks like -->
+    <div style="background:#111;width:100%;padding-bottom:52%;position:relative;border-radius:14px 14px 0 0;overflow:hidden">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px">
+        <div style="width:56px;height:56px;background:rgba(255,107,0,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:4px;box-shadow:0 4px 20px rgba(0,0,0,0.5)">▶</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:500">Numbers 1-100 Song · Maths · Class 1-3</div>
+        <div style="font-size:11px;color:rgba(255,107,0,0.8)">Tap ▶ to play in app · Opens YouTube</div>
+      </div>
+      <!-- Fake progress bar -->
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,0.15)">
+        <div style="height:100%;width:35%;background:var(--or)"></div>
+      </div>
+    </div>
+    <div style="padding:12px 14px;display:flex;align-items:center;gap:12px">
+      <div style="width:38px;height:38px;border-radius:9px;background:var(--or);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">🔢</div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:700">Numbers 1-100 Song</div>
+        <div style="font-size:11px;color:var(--t2)">Maths · Class 1-3 · Basic · 8 min · DIKSHA</div>
+      </div>
+      <div style="text-align:center;flex-shrink:0">
+        <div style="font-size:20px;font-weight:800;color:var(--or);line-height:1">18</div>
+        <div style="font-size:9px;color:var(--t3);text-transform:uppercase">next</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAYLIST — all 8 items, always visible, no JS needed -->
+
+  <div style="background:white;border-radius:14px;box-shadow:var(--sh1);overflow:hidden">
+    <div style="padding:10px 14px;border-bottom:1px solid var(--sep);display:flex;align-items:center;justify-content:space-between">
+      <span style="font-size:11px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.06em">Up Next — Auto-Play Queue</span>
+      <span style="background:var(--orL);color:var(--or);border-radius:10px;padding:2px 8px;font-size:10px;font-weight:700">8 Videos</span>
+    </div>
+    <!-- Item 1 — NOW PLAYING -->
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--orL);border-bottom:1px solid rgba(60,60,67,0.06)">
+      <div style="font-size:11px;font-weight:800;color:var(--or);width:18px;text-align:center">▶</div>
+      <div style="width:50px;height:36px;border-radius:7px;background:#FF6B00;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🔢</div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--or)">Numbers 1-100 Song</div><div style="font-size:10px;color:var(--t2)">Maths · Class 1-3 · 8 min</div></div>
+      <div style="font-size:10px;font-weight:600;color:var(--or);background:var(--orM);padding:2px 7px;border-radius:8px">NOW</div>
+    </div>
+    <!-- Items 2-8 -->
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(60,60,67,0.06)">
+      <div style="font-size:11px;font-weight:600;color:var(--t3);width:18px;text-align:center">2</div>
+      <div style="width:50px;height:36px;border-radius:7px;background:#2F80ED;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🔤</div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600">Phonics &amp; ABCD Song</div><div style="font-size:10px;color:var(--t2)">English · Class 1-3 · 7 min</div></div>
+      <div style="font-size:9px;color:var(--re);font-weight:700;background:var(--reL);padding:2px 6px;border-radius:6px">HIGH PRI</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(60,60,67,0.06)">
+      <div style="font-size:11px;font-weight:600;color:var(--t3);width:18px;text-align:center">3</div>
+      <div style="width:50px;height:36px;border-radius:7px;background:#FF8C00;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📝</div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600">Telugu Aksharalu — Vowels</div><div style="font-size:10px;color:var(--t2)">Telugu · Class 1-3 · 8 min</div></div>
+      <div style="font-size:9px;color:var(--re);font-weight:700;background:var(--reL);padding:2px 6px;border-radius:6px">HIGH PRI</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(60,60,67,0.06)">
+      <div style="font-size:11px;font-weight:600;color:var(--t3);width:18px;text-align:center">4</div>
+      <div style="width:50px;height:36px;border-radius:7px;background:#219653;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">➕</div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600">Addition for Kids</div><div style="font-size:10px;color:var(--t2)">Maths · Class 1-3 · 7 min</div></div>
+      <div style="font-size:9px;color:var(--or2);font-weight:700;background:var(--orL);padding:2px 6px;border-radius:6px">MEDIUM</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(60,60,67,0.06)">
+      <div style="font-size:11px;font-weight:600;color:var(--t3);width:18px;text-align:center">5</div>
+      <div style="width:50px;height:36px;border-radius:7px;background:#219653;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🌿</div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600">Plants and Animals</div><div style="font-size:10px;color:var(--t2)">EVS · Class 1-5 · 9 min</div></div>
+      <div style="font-size:9px;color:var(--or2);font-weight:700;background:var(--orL);padding:2px 6px;border-radius:6px">MEDIUM</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(60,60,67,0.06)">
+      <div style="font-size:11px;font-weight:600;color:var(--t3);width:18px;text-align:center">6</div>
+      <div style="width:50px;height:36px;border-radius:7px;background:#5AC8FA;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🌦️</div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600">Weather and Seasons</div><div style="font-size:10px;color:var(--t2)">EVS · Class 1-3 · 8 min</div></div>
+      <div style="font-size:9px;color:var(--gr);font-weight:700;background:var(--grL);padding:2px 6px;border-radius:6px">STANDARD</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(60,60,67,0.06)">
+      <div style="font-size:11px;font-weight:600;color:var(--t3);width:18px;text-align:center">7</div>
+      <div style="width:50px;height:36px;border-radius:7px;background:#9B51E0;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🔬</div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600">Human Body Systems</div><div style="font-size:10px;color:var(--t2)">Science · Class 6-8 · 15 min</div></div>
+      <div style="font-size:9px;color:var(--gr);font-weight:700;background:var(--grL);padding:2px 6px;border-radius:6px">STANDARD</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px">
+      <div style="font-size:11px;font-weight:600;color:var(--t3);width:18px;text-align:center">8</div>
+      <div style="width:50px;height:36px;border-radius:7px;background:#5856D6;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📐</div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600">Algebra Basics</div><div style="font-size:10px;color:var(--t2)">Maths · Class 8-10 · 18 min</div></div>
+      <div style="font-size:9px;color:var(--bl);font-weight:700;background:var(--blL);padding:2px 6px;border-radius:6px">ADVANCED</div>
+    </div>
+  </div>
+
+  <!-- How it works note -->
+
+  <div style="margin-top:12px;padding:12px 14px;background:white;border-radius:10px;box-shadow:var(--sh0)">
+    <div style="font-size:11px;font-weight:700;color:var(--t1);margin-bottom:6px">📱 How it works in the app</div>
+    <div style="display:flex;flex-direction:column;gap:5px">
+      <div style="font-size:11px;color:var(--t2);display:flex;gap:7px"><span style="color:var(--or)">1</span>Student logs in → AI agent reads their weak subjects</div>
+      <div style="font-size:11px;color:var(--t2);display:flex;gap:7px"><span style="color:var(--or)">2</span>Videos matched by subject, class level, and difficulty</div>
+      <div style="font-size:11px;color:var(--t2);display:flex;gap:7px"><span style="color:var(--or)">3</span>Tap ▶ → video opens · Auto-advances after each video ends</div>
+      <div style="font-size:11px;color:var(--t2);display:flex;gap:7px"><span style="color:var(--or)">4</span>Mark Watched → 50 XP earned → leaderboard updated</div>
+    </div>
+  </div>
+</div>
+
+<!-- S8: NOTIFICATION DEMO ──────────────────────────── -->
+
+<div class="slide" id="s8" style="background:var(--bg);padding:32px 40px;display:block;overflow-y:auto">
+  <div class="eyebrow">Live Notification Demo</div>
+  <div class="h3 mb16">Every alert reaches every stakeholder — simultaneously</div>
+  <div class="g2" style="align-items:start">
+    <div>
+      <div class="tbl mb16">
+        <div class="card-h card-h-row"><h3>🚨 Active Alerts</h3><span style="font-size:11px;font-weight:700;color:var(--re)">3 OPEN</span></div>
+        <div style="padding:12px 16px;border-bottom:1px solid rgba(60,60,67,0.08)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-size:13px;font-weight:600">Ravi Kumar — Class 2</span>
+            <span class="badge bH">HIGH</span>
+          </div>
+          <div style="font-size:12px;color:var(--t2);margin-bottom:8px">Attendance 45% — HIGH dropout risk. 77% probability in 30 days.</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-gr btn-xs" onclick="resolveAl(this)">✓ Resolve</button>
+            <button class="btn btn-bl btn-xs" onclick="notifParent('Ravi Kumar')">💬 WhatsApp Parent</button>
+            <button class="btn btn-or btn-xs" onclick="notifTeacher('Ravi Kumar')">👨‍🏫 Alert Teacher</button>
+            <button class="btn btn-pu btn-xs" onclick="notifAuthority('Ravi Kumar')">🏛️ Notify Authority</button>
+          </div>
+        </div>
+        <div style="padding:12px 16px;border-bottom:1px solid rgba(60,60,67,0.08)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-size:13px;font-weight:600">Ravi Kumar — Meal Fraud</span>
+            <span class="badge bF">FRAUD</span>
+          </div>
+          <div style="font-size:12px;color:var(--t2);margin-bottom:8px">25 meals claimed vs 9 expected. ₹416 discrepancy flagged.</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-gr btn-xs" onclick="resolveAl(this)">✓ Resolve</button>
+            <button class="btn btn-pu btn-xs" onclick="notifPrincipal('Ravi Kumar')">🏫 Alert Principal</button>
+            <button class="btn btn-pu btn-xs" onclick="notifAuthority('Fraud')">🏛️ Report Fraud</button>
+          </div>
+        </div>
+        <div style="padding:12px 16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-size:13px;font-weight:600">Priya Sharma — Class 3</span>
+            <span class="badge bH">HIGH</span>
+          </div>
+          <div style="font-size:12px;color:var(--t2);margin-bottom:8px">Attendance 55% — HIGH risk. 65% dropout probability.</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-gr btn-xs" onclick="resolveAl(this)">✓ Resolve</button>
+            <button class="btn btn-bl btn-xs" onclick="notifParent('Priya Sharma')">💬 WhatsApp Parent</button>
+            <button class="btn btn-or btn-xs" onclick="notifTeacher('Priya Sharma')">👨‍🏫 Alert Teacher</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wa-win">
+      <div class="wa-hd"><div class="wa-av">💬</div><div><div class="wa-hn">TGVVK Alert Bot</div><div class="wa-hs">Official Telangana Education · Verified</div></div></div>
+      <div class="wa-bd" id="waBody">
+        <div class="wa-bbl">
+          <div class="wa-frm">🏫 TGVVK System</div>
+          <div class="wa-tg wa-tg-h">DROPOUT ALERT</div>
+          <div class="wa-txt"><strong>Ravi Kumar</strong> (Class 2, ZPHS Rampur)<br>Attendance: 45% — HIGH risk.<br>Action: Please meet with the class teacher this week.<br>School: 040-XXXX-XXXX</div>
+          <div class="wa-tm">Today 09:00 · Pending ⏳</div>
+        </div>
+        <div class="wa-bbl">
+          <div class="wa-frm">🏫 TGVVK System</div>
+          <div class="wa-tg wa-tg-f">FRAUD ALERT</div>
+          <div class="wa-txt">Principal, <strong>ZPHS Rampur</strong>: Meal discrepancy for Ravi Kumar. 25 meals claimed vs 9 expected. Evidence logged. Requires your sign-off.</div>
+          <div class="wa-tm">Today 10:15 · Pending ⏳</div>
+        </div>
+      </div>
+      <div class="wa-ft">
+        <button class="wa-db" id="wb1" onclick="waDone('wb1','Ravi Kumar')">✓ Done — Ravi</button>
+        <button class="wa-db" id="wb2" onclick="waDone('wb2','Priya')">✓ Done — Priya</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S9: AI AGENTS ───────────────────────────────────── -->
+
+<div class="slide" id="s9" style="background:var(--bg);padding:32px 40px;display:block;overflow-y:auto">
+  <div class="eyebrow">Phase 3 — LangGraph Orchestration</div>
+  <div class="h3 mb8">Six AI agents. One complete picture.</div>
+  <div class="body2 mb4">Every student is processed through this pipeline automatically. Attendance → Dropout → Alert → Fraud → Knowledge → Prediction — all wired to the real backend.</div>
+  <div class="aflow">
+    <div class="aflow-inner">
+      <div class="anode" id="an0"><div class="an-ic">📋</div><div class="an-nm">Attendance Agent</div><div class="an-desc">Reads DB, computes present/total days</div><div class="an-st" id="as0">waiting</div></div>
+      <div class="aarr" id="aa0">→</div>
+      <div class="anode" id="an1"><div class="an-ic">⚠️</div><div class="an-nm">Dropout Agent</div><div class="an-desc">&lt;60% HIGH · &lt;75% MEDIUM</div><div class="an-st" id="as1">waiting</div></div>
+      <div class="aarr" id="aa1">→</div>
+      <div class="anode" id="an2"><div class="an-ic">🔔</div><div class="an-nm">Alert Agent</div><div class="an-desc">Creates DROPOUT alert if HIGH</div><div class="an-st" id="as2" style="font-size:9px">conditional</div></div>
+      <div class="aarr" id="aa2">→</div>
+      <div class="anode" id="an3"><div class="an-ic">🍽️</div><div class="an-nm">Meal Fraud Agent</div><div class="an-desc">meals &gt; expected → FRAUD flag</div><div class="an-st" id="as3">waiting</div></div>
+      <div class="aarr" id="aa3">→</div>
+      <div class="anode" id="an4"><div class="an-ic">🧠</div><div class="an-nm">Knowledge Agent</div><div class="an-desc">Weak subjects → DIKSHA content</div><div class="an-st" id="as4">waiting</div></div>
+      <div class="aarr" id="aa4">→</div>
+      <div class="anode" id="an5"><div class="an-ic">🔮</div><div class="an-nm">Prediction Agent</div><div class="an-desc">30-day dropout probability</div><div class="an-st" id="as5">waiting</div></div>
+    </div>
+  </div>
+  <div class="aresult" id="aresult" style="display:none">
+    <div class="ar"><div class="ar-v" style="color:var(--re)">45%</div><div class="ar-l">Attendance</div></div>
+    <div class="ar"><div class="ar-v" style="color:var(--re)">HIGH</div><div class="ar-l">Risk Level</div></div>
+    <div class="ar"><div class="ar-v" style="color:var(--gr)">✓ Created</div><div class="ar-l">Alert</div></div>
+    <div class="ar"><div class="ar-v" style="color:var(--pu)">⚠ Fraud</div><div class="ar-l">Meal Flag</div></div>
+    <div class="ar"><div class="ar-v" style="color:var(--or2)">77%</div><div class="ar-l">Dropout Prob.</div></div>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:12px;align-items:center">
+    <button class="btn btn-or" id="arunBtn" onclick="runAgents()">▶ Run Pipeline — Ravi Kumar</button>
+    <span style="font-size:12px;color:var(--t2)">Calls POST /agents/run/1 on real backend · ~2 seconds</span>
+  </div>
+</div>
+
+<!-- S10: STAKEHOLDER BENEFITS ──────────────────────── -->
+
+<div class="slide stake-slide" id="s10">
+  <div class="eyebrow">Who Benefits</div>
+  <div class="h2 mb16">Every stakeholder wins differently</div>
+  <div class="stake-tabs">
+    <button class="stab active" onclick="switchStake(this,'s-student')">🧑‍🎓 Students</button>
+    <button class="stab" onclick="switchStake(this,'s-teacher')">👨‍🏫 Teachers</button>
+    <button class="stab" onclick="switchStake(this,'s-parent')">👨‍👩‍👧 Parents</button>
+    <button class="stab" onclick="switchStake(this,'s-admin')">🏛️ Admin</button>
+    <button class="stab" onclick="switchStake(this,'s-govt')">🏛️ Govt / Authority</button>
+  </div>
+  <div class="stake-panel active" id="s-student">
+    <div class="benefit-grid">
+      <div class="benefit-card"><div class="benefit-ic">📺</div><div><div class="benefit-title">Personalised Video Learning</div><div class="benefit-desc">YouTube and DIKSHA content matched to exact weak subjects and class level. Class 1-3 gets games and songs. Class 4-10 gets structured content.</div><div class="benefit-tag" style="background:var(--blL);color:var(--bl)">Learning Gap Closed</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">⭐</div><div><div class="benefit-title">XP & Gamification</div><div class="benefit-desc">Earn stars for every video watched and game completed. Leaderboard motivates consistent attendance and engagement.</div><div class="benefit-tag" style="background:var(--orL);color:var(--or)">+40% engagement</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">🤖</div><div><div class="benefit-title">AI Tutor Available 24/7</div><div class="benefit-desc">Ask any question about any subject. Get answers in Telugu and English. Works even without a teacher present.</div><div class="benefit-tag" style="background:var(--grL);color:#1D7A38">Always Available</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">🛡️</div><div><div class="benefit-title">Protected from Dropout</div><div class="benefit-desc">AI detects risk 30 days before dropout happens. Intervention triggered automatically — the student never falls through.</div><div class="benefit-tag" style="background:var(--reL);color:var(--re)">Early Intervention</div></div></div>
+    </div>
+  </div>
+  <div class="stake-panel" id="s-teacher">
+    <div class="benefit-grid">
+      <div class="benefit-card"><div class="benefit-ic">⏱️</div><div><div class="benefit-title">Attendance in 10 Seconds</div><div class="benefit-desc">Mark attendance on mobile. Risk auto-calculated. Report auto-generated. No more paper registers or manual compilation.</div><div class="benefit-tag" style="background:var(--grL);color:#1D7A38">3 hours saved/week</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">🎯</div><div><div class="benefit-title">Know Which Students Need Help</div><div class="benefit-desc">At-risk students surfaced instantly on dashboard. No need to remember — the system tells you who needs attention today.</div><div class="benefit-tag" style="background:var(--orL);color:var(--or)">Zero missed risks</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">📚</div><div><div class="benefit-title">Instant Content Library</div><div class="benefit-desc">Upload YouTube links and DIKSHA URLs. AI assigns them to the right students based on their weak subjects automatically.</div><div class="benefit-tag" style="background:var(--blL);color:var(--bl)">No prep needed</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">📊</div><div><div class="benefit-title">Auto-Generated Reports</div><div class="benefit-desc">Monthly DEO reports generated from live data. No Excel. No manual compilation. One click export.</div><div class="benefit-tag" style="background:var(--grL);color:#1D7A38">5 days saved/month</div></div></div>
+    </div>
+  </div>
+  <div class="stake-panel" id="s-parent">
+    <div class="benefit-grid">
+      <div class="benefit-card"><div class="benefit-ic">💬</div><div><div class="benefit-title">WhatsApp Alerts in Telugu</div><div class="benefit-desc">Receive attendance updates, risk alerts, and school notices directly on WhatsApp. No app download required. Works on any phone.</div><div class="benefit-tag" style="background:var(--grL);color:#1D7A38">Works on any phone</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">📈</div><div><div class="benefit-title">Child's Progress Visible</div><div class="benefit-desc">Weekly XP report, video completion, and attendance summary sent automatically. Parents stay informed without visiting school.</div><div class="benefit-tag" style="background:var(--blL);color:var(--bl)">Weekly updates</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">🤝</div><div><div class="benefit-title">Two-Way Communication</div><div class="benefit-desc">Acknowledge alerts with one tap. Request teacher meeting from WhatsApp. All interactions logged in the system.</div><div class="benefit-tag" style="background:var(--orL);color:var(--or)">Trackable</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">🛡️</div><div><div class="benefit-title">Child Protected Early</div><div class="benefit-desc">30-day advance warning before dropout. Parents notified with specific action: attend school meeting, check homework, etc.</div><div class="benefit-tag" style="background:var(--reL);color:var(--re)">30 days early</div></div></div>
+    </div>
+  </div>
+  <div class="stake-panel" id="s-admin">
+    <div class="benefit-grid">
+      <div class="benefit-card"><div class="benefit-ic">🗺️</div><div><div class="benefit-title">District-Wide Visibility</div><div class="benefit-desc">Every school, every class, every student — visible in real time. Risk maps show which mandals need immediate attention.</div><div class="benefit-tag" style="background:var(--blL);color:var(--bl)">Live visibility</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">💰</div><div><div class="benefit-title">Stop Meal Fraud</div><div class="benefit-desc">AI cross-references meals served vs attendance daily. ₹850Cr annual MDM budget protected. Fraud evidence logged automatically.</div><div class="benefit-tag" style="background:var(--grL);color:#1D7A38">₹850Cr protected</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">📊</div><div><div class="benefit-title">Data-Driven Resource Allocation</div><div class="benefit-desc">High-risk schools identified by dropout score. Budget, teachers, and support allocated where data says it's needed most.</div><div class="benefit-tag" style="background:var(--orL);color:var(--or)">Optimal allocation</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">📋</div><div><div class="benefit-title">Audit-Ready Compliance</div><div class="benefit-desc">Every attendance mark, every alert, every resolution logged with timestamp and user. Full audit trail for CAG and ministry.</div><div class="benefit-tag" style="background:var(--inL);color:var(--in)">CAG Ready</div></div></div>
+    </div>
+  </div>
+  <div class="stake-panel" id="s-govt">
+    <div class="benefit-grid">
+      <div class="benefit-card"><div class="benefit-ic">🏛️</div><div><div class="benefit-title">State-Level Live Dashboard</div><div class="benefit-desc">Education Secretary and Minister see every district's dropout risk, fraud alerts, and attendance trends in real time. No waiting for monthly reports.</div><div class="benefit-tag" style="background:var(--blL);color:var(--bl)">Real-time visibility</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">📡</div><div><div class="benefit-title">Nightly Automated Reports</div><div class="benefit-desc">Batch AI agents run every night. State-level digest sent to Education Authority by 7 AM. District ranking by risk level included.</div><div class="benefit-tag" style="background:var(--grL);color:#1D7A38">7 AM every day</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">⚖️</div><div><div class="benefit-title">Policy Evidence Base</div><div class="benefit-desc">Dropout prediction data, fraud rates, and attendance trends provide evidence base for budget decisions, teacher deployment, and school mergers.</div><div class="benefit-tag" style="background:var(--orL);color:var(--or)">Data-driven policy</div></div></div>
+      <div class="benefit-card"><div class="benefit-ic">🎯</div><div><div class="benefit-title">SDG 4 Compliance</div><div class="benefit-desc">Track progress toward Sustainable Development Goal 4 — Quality Education. Generate UN-format reports. Show measurable impact on dropout rates.</div><div class="benefit-tag" style="background:var(--inL);color:var(--in)">SDG 4 Ready</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S11: SAVINGS & REVENUE ──────────────────────────── -->
+
+<div class="slide savings-slide" id="s11">
+  <div class="eyebrow">Financial Impact</div>
+  <div class="h2 mb4">Savings, Revenue Protection & Infrastructure ROI</div>
+  <div class="body2 mb16">TGVVK pays for itself many times over — through fraud prevention, efficiency gains, and better budget allocation.</div>
+  <div class="savings-hero">
+    <div class="saving-big">
+      <div class="saving-big-num">₹850Cr</div>
+      <div class="saving-big-lbl">Annual MDM Budget Protected</div>
+      <div class="saving-big-sub">Cross-referencing meals vs attendance daily stops fraud before it compounds. Even 5% fraud recovery = ₹42.5Cr saved annually.</div>
+    </div>
+    <div class="saving-big" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-color:rgba(0,122,255,.2)">
+      <div class="saving-big-num" style="color:var(--bl)">62%→&lt;20%</div>
+      <div class="saving-big-lbl" style="color:var(--bl)">Target Dropout Reduction</div>
+      <div class="saving-big-sub">Early intervention within 30 days of risk detection. Each child retained = ₹18,000/year in per-student govt spending saved.</div>
+    </div>
+    <div class="saving-big" style="background:linear-gradient(135deg,#FFF7ED,#FED7AA);border-color:rgba(255,107,0,.2)">
+      <div class="saving-big-num" style="color:var(--or)">120hrs</div>
+      <div class="saving-big-lbl" style="color:var(--or)">Teacher Time Saved / Year</div>
+      <div class="saving-big-sub">Per teacher: 3 hrs/week × 40 weeks = 120 hrs recovered for actual teaching. Across 26,000 schools = 31.2 million teacher-hours.</div>
+    </div>
+  </div>
+  <div class="savings-grid">
+    <div class="sv"><div class="sv-num" style="color:var(--re)">₹42.5Cr</div><div class="sv-lbl">Fraud Recovery</div><div class="sv-desc">5% of ₹850Cr MDM budget recovered via fraud detection</div></div>
+    <div class="sv"><div class="sv-num" style="color:var(--gr)">₹18,000</div><div class="sv-lbl">Per Child Retained</div><div class="sv-desc">Annual govt spend per enrolled student — preserved by dropout prevention</div></div>
+    <div class="sv"><div class="sv-num" style="color:var(--bl)">₹0</div><div class="sv-lbl">Paper Cost</div><div class="sv-desc">Complete elimination of paper registers, report printing, and manual data entry</div></div>
+    <div class="sv"><div class="sv-num" style="color:var(--or)">5 days</div><div class="sv-lbl">Report Time Saved</div><div class="sv-desc">Monthly DEO report generated in seconds — not compiled over 5 working days</div></div>
+  </div>
+  <div class="revenue-bar">
+    <div class="rb-head"><span>Budget Efficiency Comparison</span><span style="font-size:11px;color:var(--t2)">Before vs After TGVVK</span></div>
+    <div class="rb-row">
+      <div class="rb-label"><span class="rb-nm">Admin / Paper / Manual work</span><span class="rb-val" style="color:var(--re)">Before: 35% → After: 8%</span></div>
+      <div class="rb-track"><div class="rb-fill" style="width:77%;background:linear-gradient(90deg,var(--re),var(--gr))"></div></div>
+    </div>
+    <div class="rb-row">
+      <div class="rb-label"><span class="rb-nm">Direct student learning</span><span class="rb-val" style="color:var(--gr)">Before: 45% → After: 72%</span></div>
+      <div class="rb-track"><div class="rb-fill" style="width:60%;background:var(--gr)"></div></div>
+    </div>
+    <div class="rb-row mb-0">
+      <div class="rb-label"><span class="rb-nm">Fraud / Waste prevention</span><span class="rb-val" style="color:var(--bl)">Before: 0% → After: 20%</span></div>
+      <div class="rb-track"><div class="rb-fill" style="width:100%;background:var(--bl)"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S12: HOW IT TIES TOGETHER ──────────────────────── -->
+
+<div class="slide" id="s12" style="background:var(--bg);padding:36px 44px;display:block;overflow-y:auto">
+  <div class="eyebrow">System Architecture</div>
+  <div class="h2 mb8">How TGVVK ties every stakeholder together</div>
+  <div class="body2 mb20">One data flow — from a child tapping attendance on a school tablet to a state minister seeing the live dashboard.</div>
+  <div style="background:white;border-radius:var(--r4);padding:24px;box-shadow:var(--sh2);margin-bottom:18px">
+    <!-- Ecosystem diagram -->
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;text-align:center;position:relative">
+      <div style="padding:14px 8px">
+        <div style="font-size:36px;margin-bottom:8px">🧑‍🎓</div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px">Student</div>
+        <div style="font-size:10px;color:var(--t2)">Attends class · Watches videos · Earns XP</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;padding:0">
+        <div style="text-align:center">
+          <div style="font-size:20px;color:var(--or)">→</div>
+          <div style="font-size:9px;color:var(--t3);margin-top:2px">Triggers</div>
+        </div>
+      </div>
+      <div style="padding:14px 8px;background:var(--orL);border-radius:var(--r3)">
+        <div style="font-size:36px;margin-bottom:8px">⚡</div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px;color:var(--or)">TGVVK Platform</div>
+        <div style="font-size:10px;color:var(--t2)">AI agents · Risk score · Auto alerts · Recommendations</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;padding:0">
+        <div style="text-align:center">
+          <div style="font-size:20px;color:var(--or)">→</div>
+          <div style="font-size:9px;color:var(--t3);margin-top:2px">Notifies</div>
+        </div>
+      </div>
+      <div style="padding:14px 8px">
+        <div style="font-size:28px;margin-bottom:5px">👨‍👩‍👧 👨‍🏫 🏫 🗺️ 🏛️</div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px">All Stakeholders</div>
+        <div style="font-size:10px;color:var(--t2)">Parents · Teachers · Principals · District · Authority</div>
+      </div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card card-p">
+      <div style="font-size:14px;font-weight:700;margin-bottom:12px">📱 Student → Platform</div>
+      <div style="font-size:12px;color:var(--t2);line-height:1.7">
+        • Attendance marked → risk recalculated<br>
+        • Video watched → XP earned → leaderboard updated<br>
+        • Game completed → weak subject tracked<br>
+        • Absence detected → parent notified within minutes
+      </div>
+    </div>
+    <div class="card card-p">
+      <div style="font-size:14px;font-weight:700;margin-bottom:12px">🤖 Platform → Agents</div>
+      <div style="font-size:12px;color:var(--t2);line-height:1.7">
+        • 6 agents run sequentially on every student<br>
+        • Risk scored, fraud checked, content matched<br>
+        • Alerts created, notifications dispatched<br>
+        • Batch run nightly for full state report
+      </div>
+    </div>
+    <div class="card card-p">
+      <div style="font-size:14px;font-weight:700;margin-bottom:12px">📡 Platform → All Roles</div>
+      <div style="font-size:12px;color:var(--t2);line-height:1.7">
+        • Parents: WhatsApp in Telugu<br>
+        • Teachers: Dashboard + push alert<br>
+        • Principals: Fraud + school summary<br>
+        • District / Authority: Live state dashboard + audit trail
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S13: KNOWLEDGE + PREDICTION ────────────────────── -->
+
+<div class="slide" id="s13" style="background:var(--bg);padding:32px 40px;display:block;overflow-y:auto">
+  <div class="eyebrow">Intelligence Layer</div>
+  <div class="h3 mb16">Knowledge recommendations + dropout prediction</div>
+  <div class="g2" style="align-items:start">
+    <div class="card">
+      <div class="card-h"><h3>📚 Ravi Kumar — Personalised Learning Plan</h3></div>
+      <div class="card-p">
+        <div style="margin-bottom:14px">
+          <div style="font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Subject Performance</div>
+          <div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span style="color:var(--t2)">Telugu</span><span style="font-weight:700;color:var(--re)">38%</span></div><div style="height:6px;background:var(--bg);border-radius:3px;overflow:hidden"><div style="height:100%;width:38%;background:var(--re);border-radius:3px;transition:width 1s"></div></div></div>
+          <div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span style="color:var(--t2)">English</span><span style="font-weight:700;color:var(--re)">42%</span></div><div style="height:6px;background:var(--bg);border-radius:3px;overflow:hidden"><div style="height:100%;width:42%;background:var(--re);border-radius:3px;transition:width 1s"></div></div></div>
+          <div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span style="color:var(--t2)">Maths</span><span style="font-weight:700;color:var(--or2)">55%</span></div><div style="height:6px;background:var(--bg);border-radius:3px;overflow:hidden"><div style="height:100%;width:55%;background:var(--or2);border-radius:3px;transition:width 1s"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span style="color:var(--t2)">EVS</span><span style="font-weight:700;color:var(--or2)">60%</span></div><div style="height:6px;background:var(--bg);border-radius:3px;overflow:hidden"><div style="height:100%;width:60%;background:var(--or2);border-radius:3px;transition:width 1s"></div></div></div>
+        </div>
+        <div style="padding:12px;background:var(--blL);border-radius:var(--r2);border:1px solid rgba(0,122,255,.15)">
+          <div style="font-size:11px;font-weight:700;color:var(--bl);margin-bottom:8px">🧠 AI Recommendations (matched to Class 2)</div>
+          <div style="background:white;border-radius:9px;padding:8px 10px;margin-bottom:6px;display:flex;gap:8px;align-items:center"><span style="font-size:16px">📺</span><div><div style="font-size:12px;font-weight:600">Telugu Aksharalu — Vowels</div><div style="font-size:10px;color:var(--t2)">DIKSHA · Video · Class 1-3 · Basic</div></div><span class="badge bH" style="margin-left:auto;font-size:9px">HIGH</span></div>
+          <div style="background:white;border-radius:9px;padding:8px 10px;display:flex;gap:8px;align-items:center"><span style="font-size:16px">🔤</span><div><div style="font-size:12px;font-weight:600">Phonics & ABCD Song</div><div style="font-size:10px;color:var(--t2)">YouTube · Video · Class 1-3 · Basic</div></div><span class="badge bH" style="margin-left:auto;font-size:9px">HIGH</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>🔮 30-Day Dropout Prediction</h3></div>
+      <div class="card-p">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+          <div style="background:var(--bg);border-radius:var(--r2);padding:12px;text-align:center">
+            <div style="width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--re) 277deg,#E5E5EA 277deg);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;position:relative"><div style="position:absolute;inset:7px;border-radius:50%;background:white"></div><span style="position:relative;z-index:1;font-size:14px;font-weight:800;color:var(--re)">77%</span></div>
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px">Ravi Kumar</div>
+            <div style="font-size:10px;color:var(--re)">🚨 Home visit urgently</div>
+          </div>
+          <div style="background:var(--bg);border-radius:var(--r2);padding:12px;text-align:center">
+            <div style="width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--re) 234deg,#E5E5EA 234deg);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;position:relative"><div style="position:absolute;inset:7px;border-radius:50%;background:white"></div><span style="position:relative;z-index:1;font-size:14px;font-weight:800;color:var(--re)">65%</span></div>
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px">Priya Sharma</div>
+            <div style="font-size:10px;color:var(--or2)">⚠️ Parent call needed</div>
+          </div>
+          <div style="background:var(--bg);border-radius:var(--r2);padding:12px;text-align:center">
+            <div style="width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--or2) 162deg,#E5E5EA 162deg);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;position:relative"><div style="position:absolute;inset:7px;border-radius:50%;background:white"></div><span style="position:relative;z-index:1;font-size:14px;font-weight:800;color:var(--or2)">45%</span></div>
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px">Lakshmi Devi</div>
+            <div style="font-size:10px;color:var(--or2)">⚠️ Monitor weekly</div>
+          </div>
+          <div style="background:var(--bg);border-radius:var(--r2);padding:12px;text-align:center">
+            <div style="width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--gr) 86deg,#E5E5EA 86deg);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;position:relative"><div style="position:absolute;inset:7px;border-radius:50%;background:white"></div><span style="position:relative;z-index:1;font-size:14px;font-weight:800;color:var(--gr)">24%</span></div>
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px">Arjun Reddy</div>
+            <div style="font-size:10px;color:var(--gr)">✅ On track</div>
+          </div>
+        </div>
+        <div style="padding:10px 12px;background:var(--bg);border-radius:9px;font-size:10px;color:var(--t3);line-height:1.7">
+          <strong style="color:var(--t2)">Formula:</strong> (100−att%)×0.40 + (100−avg score)×0.30 + alerts×0.15 + fraud×0.15
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S14: CLOSING ────────────────────────────────────── -->
+
+<div class="slide close-slide" id="s14">
+  <div class="close-ic">✅</div>
+  <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gr);margin-bottom:10px">Production Ready · Deployed · Proven</div>
+  <div class="h1" style="margin-bottom:10px;font-size:44px">TGVVK is live.</div>
+  <div style="font-size:18px;font-weight:300;color:var(--t2);max-width:520px;line-height:1.5;margin-bottom:32px">One platform connecting every student, teacher, parent, principal, district officer, and the Education Secretary — in real time. From 3 pilot schools to 26,000.</div>
+  <div class="close-feat-grid">
+    <div class="cff"><div class="cff-ic">⚡</div><div class="cff-nm">FastAPI Backend</div><div class="cff-v">30+ endpoints · JWT auth</div></div>
+    <div class="cff"><div class="cff-ic">🤖</div><div class="cff-nm">6 AI Agents</div><div class="cff-v">LangGraph · Claude API</div></div>
+    <div class="cff"><div class="cff-ic">📺</div><div class="cff-nm">Auto-Play Videos</div><div class="cff-v">YouTube iFrame · XP tracking</div></div>
+    <div class="cff"><div class="cff-ic">💬</div><div class="cff-nm">Multi-Channel Alerts</div><div class="cff-v">WhatsApp · Dashboard · Authority</div></div>
+    <div class="cff"><div class="cff-ic">🎮</div><div class="cff-nm">Kids Portal</div><div class="cff-v">Games · Stars · Telugu UI</div></div>
+    <div class="cff"><div class="cff-ic">💰</div><div class="cff-nm">₹850Cr Protected</div><div class="cff-v">Fraud detection · MDM budget</div></div>
+    <div class="cff"><div class="cff-ic">🐳</div><div class="cff-nm">Docker Ready</div><div class="cff-v">1-command deploy · Redis</div></div>
+    <div class="cff"><div class="cff-ic">📊</div><div class="cff-nm">State Dashboard</div><div class="cff-v">Authority-level live reports</div></div>
+  </div>
+  <div class="close-btns">
+    <button class="btn btn-or" style="padding:12px 28px;font-size:15px" onclick="goTo(0)">↺ Watch Again</button>
+    <button class="btn btn-gh" style="padding:12px 28px;font-size:15px">📧 Contact Team</button>
+  </div>
+</div>
+
+<!-- S_MILE: MILESTONES — WHAT WE BUILT & WHAT WE WILL ACHIEVE ─────────── -->
+
+<div class="slide mile-slide" id="s_mile">
+  <div class="eyebrow">Delivery Roadmap · Phase-by-Phase</div>
+  <div class="h2 mb4">What each phase delivers — and our goal for Telangana</div>
+  <div class="body2 mb16">Each phase has a clear outcome, timeline, and metric. This is our commitment.</div>
+
+  <!-- Phase cards: current + future -->
+
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+
+```
+<!-- PHASE 1 — NOW -->
+<div style="background:#FFF7ED;border:1.5px solid rgba(255,107,0,.25);border-radius:var(--r3);padding:14px 16px">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+    <div style="background:#FF6B00;color:white;border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700">PHASE 1 — IN PROGRESS</div>
+    <div style="font-size:12px;color:#1D7A38;font-weight:600">Platform Foundation · Pilot 3 Schools · 30 Days</div>
+    <div style="margin-left:auto;font-size:11px;color:#FF6B00;font-weight:700">🚧 IN PROGRESS</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#FF6B00">→</span>JWT auth · 5 roles · 30+ API endpoints</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#FF6B00">→</span>Attendance → auto risk → dropout alert</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#FF6B00">→</span>Meal fraud detection · ₹416/case flagged</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#FF6B00">→</span>6-agent LangGraph AI pipeline</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#FF6B00">→</span>Kids portal · Games · Video auto-play</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#FF6B00">→</span>WhatsApp + Dashboard + Authority alerts</div>
+  </div>
+  <div style="margin-top:8px;font-size:11px;font-weight:700;color:#FF6B00">🎯 Vision: Complete prototype in 30–60 days · Deploy in 3 pilot schools · Prove every module end-to-end</div>
+</div>
+
+<!-- PHASE 2 -->
+<div style="background:#EFF6FF;border:1.5px solid rgba(0,122,255,.2);border-radius:var(--r3);padding:14px 16px">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+    <div style="background:#007AFF;color:white;border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700">PHASE 2 — 90 DAYS</div>
+    <div style="font-size:12px;color:#007AFF;font-weight:600">District Rollout · 1 District · 100 Schools</div>
+    <div style="margin-left:auto;font-size:11px;color:#007AFF;font-weight:700">🔜 PLANNED</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#007AFF">→</span>Real Twilio WhatsApp API — actual SMS to parents</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#007AFF">→</span>PostgreSQL migration — 10,000+ students</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#007AFF">→</span>Live DIKSHA API — official Govt content</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#007AFF">→</span>Offline PWA — works without internet</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#007AFF">→</span>Biometric / QR attendance integration</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#007AFF">→</span>DEO-level report dashboard</div>
+  </div>
+  <div style="margin-top:8px;font-size:11px;font-weight:700;color:#007AFF">🎯 Goal: ₹27Cr annual savings · 9,600 dropout interventions · 1 district fully digital</div>
+</div>
+
+<!-- PHASE 3 -->
+<div style="background:#FFF7ED;border:1.5px solid rgba(255,107,0,.2);border-radius:var(--r3);padding:14px 16px">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+    <div style="background:#FF6B00;color:white;border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700">PHASE 3 — 6 MONTHS</div>
+    <div style="font-size:12px;color:#FF6B00;font-weight:600">Zone Scale · 5 Districts · ~4,000 Schools</div>
+    <div style="margin-left:auto;font-size:11px;color:#FF6B00;font-weight:700">🔮 ROADMAP</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#FF6B00">→</span>Interactive district heatmap with risk scores</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#FF6B00">→</span>Parent mobile app (React Native)</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#FF6B00">→</span>Telangana Govt SSO / DigiLocker login</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#FF6B00">→</span>Multi-language (Telugu, Urdu, Hindi)</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#FF6B00">→</span>Scheduled daily alert batch + nightly reports</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#FF6B00">→</span>Zone commissioner live dashboard</div>
+  </div>
+  <div style="margin-top:8px;font-size:11px;font-weight:700;color:#FF6B00">🎯 Goal: ₹135Cr annual savings · 48,000 interventions · 5 districts connected</div>
+</div>
+
+<!-- PHASE 4 -->
+<div style="background:#FAF5FF;border:1.5px solid rgba(175,82,222,.2);border-radius:var(--r3);padding:14px 16px">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+    <div style="background:#AF52DE;color:white;border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700">PHASE 4 — 12 MONTHS</div>
+    <div style="font-size:12px;color:#AF52DE;font-weight:600">Full State · All 33 Districts · 26,000 Schools</div>
+    <div style="margin-left:auto;font-size:11px;color:#AF52DE;font-weight:700">🏆 THE GOAL</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#AF52DE">→</span>All 26,000 schools live and connected</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#AF52DE">→</span>Education Secretary live state dashboard</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#AF52DE">→</span>SDG 4 progress reporting to NITI Aayog</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#AF52DE">→</span>CAG-ready audit trail, fully compliant</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#AF52DE">→</span>23.3 lakh students monitored in real time</div>
+    <div style="font-size:11px;color:#636366;display:flex;gap:5px"><span style="color:#AF52DE">→</span>Dropout rate target: 62% → below 20%</div>
+  </div>
+  <div style="margin-top:8px;font-size:11px;font-weight:700;color:#AF52DE">🎯 Goal: ₹889Cr protected · 3.1L interventions · Every Telangana child counted</div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- S_CALC: SAVINGS CALCULATOR ─────────────────────────────────────────── -->
+
+<div class="slide calc-slide" id="s_calc">
+  <div class="eyebrow">Financial Impact Calculator</div>
+  <div class="h2 mb4">School → Zone → State savings. Monthly & annual.</div>
+  <div style="font-size:14px;color:var(--t2);margin-bottom:14px">Based on Telangana Govt data: ₹18,000 per student/year · ₹35/meal · 22 school days/month · 40 students/class avg</div>
+
+  <div class="calc-hero">
+    <div class="ch ch-re">
+      <div class="ch-num" style="color:var(--re)">₹850Cr</div>
+      <div class="ch-lbl">Telangana MDM Budget</div>
+      <div class="ch-sub">Annual Mid-Day Meal allocation. At 5% fraud rate = ₹42.5Cr lost every year without TGVVK</div>
+    </div>
+    <div class="ch ch-or">
+      <div class="ch-num" style="color:var(--or)">₹4,200Cr</div>
+      <div class="ch-lbl">Annual Per-Student Spend</div>
+      <div class="ch-sub">₹18,000 × ~23.3 lakh govt school students. Each dropout = ₹18,000 wasted</div>
+    </div>
+    <div class="ch ch-gr">
+      <div class="ch-num" style="color:var(--gr)">62% → 20%</div>
+      <div class="ch-lbl">Dropout Reduction Target</div>
+      <div class="ch-sub">42% reduction × 23.3L students × ₹18,000 = ₹1,762Cr recoverable annually</div>
+    </div>
+  </div>
+
+  <div class="calc-table">
+    <div class="ct-head">
+      <span>Scale Level</span>
+      <span>Schools</span>
+      <span>Monthly Fraud Saved</span>
+      <span>Monthly Dropouts Prevented</span>
+      <span>Annual Savings</span>
+    </div>
+    <div class="ct-row">
+      <span>🏫 1 School</span><span>1</span>
+      <span style="color:var(--gr);font-weight:600">₹2.8L</span>
+      <span style="color:var(--bl);font-weight:600">~12 students</span>
+      <span style="color:var(--gr);font-weight:600">₹33L</span>
+    </div>
+    <div class="ct-row">
+      <span>🏘️ 1 Mandal</span><span>~25</span>
+      <span style="color:var(--gr);font-weight:600">₹70L</span>
+      <span style="color:var(--bl);font-weight:600">~300 students</span>
+      <span style="color:var(--gr);font-weight:600">₹8.4Cr</span>
+    </div>
+    <div class="ct-row">
+      <span>🗺️ 1 District</span><span>~800</span>
+      <span style="color:var(--gr);font-weight:600">₹2.2Cr</span>
+      <span style="color:var(--bl);font-weight:600">~9,600 students</span>
+      <span style="color:var(--gr);font-weight:600">₹27Cr</span>
+    </div>
+    <div class="ct-row highlight">
+      <span>⚡ 5 Districts (Zone)</span><span>~4,000</span>
+      <span>₹11Cr</span>
+      <span>~48,000 students</span>
+      <span>₹135Cr</span>
+    </div>
+    <div class="ct-row highlight">
+      <span>🏛️ All 33 Districts (State)</span><span>26,000</span>
+      <span>₹72Cr</span>
+      <span>~3.1L students</span>
+      <span>₹889Cr</span>
+    </div>
+  </div>
+
+  <div class="pending-box">
+    <div class="pb-item">
+      <div class="pb-num">₹1,762Cr</div>
+      <div class="pb-lbl">Pending Recovery — Telangana Govt</div>
+      <div class="pb-sub">Estimated annual loss from dropout + meal fraud combined. Currently unrecovered due to no digital monitoring system.</div>
+    </div>
+    <div class="pb-item">
+      <div class="pb-num">₹42.5Cr</div>
+      <div class="pb-lbl">MDM Fraud Pending Recovery</div>
+      <div class="pb-sub">5% of ₹850Cr MDM budget lost to fraud annually. TGVVK can flag 90%+ of fraudulent claims within 24 hours of occurrence.</div>
+    </div>
+    <div class="pb-item">
+      <div class="pb-num">31.2M hrs</div>
+      <div class="pb-lbl">Teacher Hours Pending Recovery</div>
+      <div class="pb-sub">120 hrs/teacher/year × 2.6L teachers = 31.2 million teaching hours currently lost to paper-based administration.</div>
+    </div>
+    <div class="pb-item">
+      <div class="pb-num">₹500Cr+</div>
+      <div class="pb-lbl">Infrastructure Savings (5-year)</div>
+      <div class="pb-sub">Elimination of paper, printing, manual data entry, and redundant reporting systems across 26,000 schools over 5 years.</div>
+    </div>
+  </div>
+</div>
+
+<!-- S_LIB: PERSONALISED LIBRARY + HELPING HAND ─────────────────────────── -->
+
+<div class="slide lib-slide" id="s_lib">
+  <div class="eyebrow">Phase 6 · Knowledge System</div>
+  <div class="h2 mb4">Personalised Library. A helping hand for every child.</div>
+  <div class="body2 mb16">No two students learn the same way. TGVVK builds a unique learning path for each student — automatically.</div>
+  <div class="lib-grid">
+    <div class="lib-left">
+      <div class="lib-card">
+        <div class="lib-card-head" style="background:rgba(255,107,0,.05)">
+          <span style="font-size:20px">📚</span>
+          <h3>Ravi Kumar's Personalised Plan — Class 2</h3>
+        </div>
+        <div class="lib-card-body">
+          <div style="font-size:11px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Subject Performance</div>
+          <div class="lib-subj"><span class="lib-subj-ic">📝</span><div class="lib-subj-info"><div class="lib-subj-name">Telugu</div><div class="lib-subj-bar"><div class="lib-subj-fill" style="width:38%;background:var(--re)"></div></div></div><span class="lib-subj-score" style="color:var(--re)">38%</span></div>
+          <div class="lib-subj"><span class="lib-subj-ic">🔤</span><div class="lib-subj-info"><div class="lib-subj-name">English</div><div class="lib-subj-bar"><div class="lib-subj-fill" style="width:42%;background:var(--re)"></div></div></div><span class="lib-subj-score" style="color:var(--re)">42%</span></div>
+          <div class="lib-subj"><span class="lib-subj-ic">🔢</span><div class="lib-subj-info"><div class="lib-subj-name">Maths</div><div class="lib-subj-bar"><div class="lib-subj-fill" style="width:55%;background:var(--or2)"></div></div></div><span class="lib-subj-score" style="color:var(--or2)">55%</span></div>
+          <div class="lib-subj" style="margin-bottom:0"><span class="lib-subj-ic">🌿</span><div class="lib-subj-info"><div class="lib-subj-name">EVS</div><div class="lib-subj-bar"><div class="lib-subj-fill" style="width:60%;background:var(--or2)"></div></div></div><span class="lib-subj-score" style="color:var(--or2)">60%</span></div>
+        </div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head" style="background:var(--blL)">
+          <span style="font-size:20px">🧠</span>
+          <h3 style="color:var(--bl)">AI-Matched Content Queue</h3>
+        </div>
+        <div class="lib-card-body">
+          <div class="lib-vid">
+            <div class="lib-vid-thumb"><img src="https://img.youtube.com/vi/cQwuBXGrgNY/default.jpg" onload="this.style.display='block'" style="display:none"/><span>📝</span></div>
+            <div><div class="lib-vid-title">Telugu Aksharalu — Vowels</div><div class="lib-vid-sub">DIKSHA · Class 1-3 · 8 min</div><span class="lib-vid-tag" style="background:var(--reL);color:var(--re)">HIGH PRIORITY</span></div>
+          </div>
+          <div class="lib-vid">
+            <div class="lib-vid-thumb"><img src="https://img.youtube.com/vi/ENFRlNKUJtY/default.jpg" onload="this.style.display='block'" style="display:none"/><span>🔤</span></div>
+            <div><div class="lib-vid-title">Phonics & ABCD Song</div><div class="lib-vid-sub">YouTube · Class 1-3 · 7 min</div><span class="lib-vid-tag" style="background:var(--reL);color:var(--re)">HIGH PRIORITY</span></div>
+          </div>
+          <div class="lib-vid">
+            <div class="lib-vid-thumb"><img src="https://img.youtube.com/vi/D0NNR7E9RxA/default.jpg" onload="this.style.display='block'" style="display:none"/><span>🔢</span></div>
+            <div><div class="lib-vid-title">Numbers 1-100 Song</div><div class="lib-vid-sub">YouTube · Class 1-3 · 8 min</div><span class="lib-vid-tag" style="background:rgba(255,149,0,.12);color:var(--or2)">MEDIUM</span></div>
+          </div>
+          <div class="lib-vid" style="border:none">
+            <div class="lib-vid-thumb"><img src="https://img.youtube.com/vi/jZA2X7s7gOQ/default.jpg" onload="this.style.display='block'" style="display:none"/><span>🌿</span></div>
+            <div><div class="lib-vid-title">Plants and Animals</div><div class="lib-vid-sub">DIKSHA · Class 1-5 · 9 min</div><span class="lib-vid-tag" style="background:rgba(255,149,0,.12);color:var(--or2)">MEDIUM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="lib-right">
+      <!-- Helping Hand section -->
+      <div class="lib-card">
+        <div class="lib-card-head" style="background:rgba(0,122,255,.06)">
+          <span style="font-size:20px">🤝</span>
+          <h3 style="color:var(--bl)">Helping Hand — For Every Stakeholder</h3>
+        </div>
+        <div class="lib-card-body" style="padding-bottom:8px">
+          <div style="font-size:12px;color:var(--t2);margin-bottom:12px">TGVVK is not just a monitoring tool. It actively supports every person involved in a child's education.</div>
+          <div class="hh-item"><span>🧑‍🎓</span><span><strong>For the Student:</strong> Knows exactly what to study next. Games make learning fun. AI Tutor answers doubts 24/7 in Telugu and English.</span></div>
+          <div class="hh-item"><span>👨‍🏫</span><span><strong>For the Teacher:</strong> Never has to guess who needs help. Dashboard surfaces the right student at the right time. No paperwork.</span></div>
+          <div class="hh-item"><span>👨‍👩‍👧</span><span><strong>For the Parent:</strong> Stays informed via WhatsApp without downloading any app. Knows attendance, progress, and what action to take.</span></div>
+          <div class="hh-item"><span>🏫</span><span><strong>For the Principal:</strong> Real-time fraud detection protects the school budget. No more end-of-year audit surprises.</span></div>
+          <div class="hh-item"><span>🗺️</span><span><strong>For the District Officer:</strong> Sees every school's risk level in one view. Directs resources to where data says they're needed most.</span></div>
+          <div class="hh-item"><span>🏛️</span><span><strong>For the State Authority:</strong> Live dashboard replaces monthly paper reports. Policy decisions backed by real-time evidence.</span></div>
+        </div>
+      </div>
+      <div class="lib-card" style="background:linear-gradient(135deg,#F0FFF4,#DCFCE7);border:1.5px solid rgba(52,199,89,.2)">
+        <div class="lib-card-body">
+          <div style="font-size:13px;font-weight:700;color:#1D7A38;margin-bottom:10px">📊 Content Library Stats</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="text-align:center"><div style="font-size:22px;font-weight:800;color:#1D7A38">16+</div><div style="font-size:11px;color:var(--t2)">Videos in library</div></div>
+            <div style="text-align:center"><div style="font-size:22px;font-weight:800;color:#1D7A38">8</div><div style="font-size:11px;color:var(--t2)">Subjects covered</div></div>
+            <div style="text-align:center"><div style="font-size:22px;font-weight:800;color:#1D7A38">Class 1–10</div><div style="font-size:11px;color:var(--t2)">All grade levels</div></div>
+            <div style="text-align:center"><div style="font-size:22px;font-weight:800;color:#1D7A38">Auto</div><div style="font-size:11px;color:var(--t2)">Matched by AI agent</div></div>
+          </div>
+          <div style="margin-top:12px;padding:10px;background:rgba(52,199,89,.1);border-radius:var(--r2);font-size:11px;color:#1D7A38;line-height:1.6">
+            Every video is matched to the student's <strong>class level</strong>, <strong>weak subject</strong>, and <strong>learning difficulty</strong> — not just randomly assigned.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTROL BAR ════════════════════════════════ -->
+
+<div class="ctrl">
+  <span class="ctrl-name" id="cname">Introduction</span>
+  <div class="ctrl-prog"><div class="ctrl-fill" id="cfill"></div></div>
+  <span class="ctrl-num" id="cnum">1 / 18</span>
+  <span id="autoCount" style="font-size:11px;font-weight:600;color:var(--or);min-width:24px;text-align:center;flex-shrink:0"></span>
+  <button class="cbtn cprev" style="padding:0 14px" onclick="prev()">← Back</button>
+  <button class="cbtn creset" id="autoBtn" onclick="toggleAuto()" style="background:rgba(0,0,0,0.07);color:var(--t2);padding:0 14px;font-size:12px">▶ Auto</button>
+  <button class="cbtn cnext" onclick="next()">Next →</button>
+</div>
+
+<script>
+// ═══ SLIDE DATA ════════════════════════════════════
+const SLIDES=[
+  // ACT 1 — THE PROBLEM (Why does this exist?)
+  {id:'s0',    name:'1. Introduction — TGVVK',              dur:8,  cue:'Hook the audience with the platform'},
+  {id:'s2',    name:'2. Reality Today — Govt Schools',       dur:10, cue:'Show the three crises with hard numbers'},
+  {id:'s3',    name:'3. Before vs After TGVVK',              dur:10, cue:'7 transformations side by side'},
+
+  // ACT 2 — THE SOLUTION (What is it?)
+  {id:'s1',    name:'4. Our Aim & Mission',                  dur:9,  cue:'Mission: zero dropouts, zero fraud, zero blindness'},
+  {id:'s12',   name:'5. How It All Ties Together',           dur:9,  cue:'The ecosystem — student to authority'},
+  {id:'s4',    name:'6. Notification System — All Channels', dur:10, cue:'Every alert, every person, simultaneously'},
+
+  // ACT 3 — LIVE DEMO (Show it working)
+  {id:'s5',    name:'7. Admin Dashboard — Live',             dur:10, cue:'Real-time admin view with charts'},
+  {id:'s6',    name:'8. Kids Portal — Class 1-3',            dur:9,  cue:'Telugu greeting, games, XP stars'},
+  {id:'s7',    name:'9. Video Playlist — Auto-Play',         dur:10, cue:'Videos playing one after another'},
+  {id:'s_lib', name:'10. Personalised Library',              dur:10, cue:'AI-matched content per student'},
+  {id:'s8',    name:'11. Alert & Notification Demo',         dur:10, cue:'WhatsApp parent, alert teacher, notify authority'},
+  {id:'s9',    name:'12. AI Agent Pipeline',                 dur:10, cue:'6 agents run in sequence'},
+  {id:'s13',   name:'13. Knowledge & Dropout Prediction',    dur:9,  cue:'Personalised recommendations + dropout rings'},
+
+  // ACT 4 — THE IMPACT (Why invest?)
+  {id:'s10',   name:'14. Who Benefits — All Roles',          dur:10, cue:'Tab through all 5 stakeholders'},
+  {id:'s_calc',name:'15. Savings Calculator — School to State',dur:10,cue:'₹ saved at each scale level'},
+  {id:'s11',   name:'16. Revenue & Budget Protection',       dur:9,  cue:'₹850Cr protected, 62% dropout target'},
+  {id:'s_mile',name:'17. Milestones — Built & Roadmap',      dur:9,  cue:'Delivered vs what comes next'},
+  {id:'s14',   name:'18. Summary — TGVVK is Live',           dur:8,  cue:'Close strong'},
+];
+
+let cur=0;
+// CSS charts — no Chart.js CHARTS object needed
+let autoAdvance=false;
+let autoAdvanceTimer=null;
+let autoAdvanceCountdown=null;
+let autoCountVal=0;
+
+function goTo(n){
+  document.getElementById(SLIDES[cur].id).classList.remove('active');
+  cur=Math.max(0,Math.min(n,SLIDES.length-1));
+  const sl=document.getElementById(SLIDES[cur].id);
+  sl.classList.add('active');
+  // Reset scroll to top
+  setTimeout(()=>{ sl.scrollTop=0; },30);
+  document.getElementById('cname').textContent=SLIDES[cur].name.replace(/^\d+\. /,''); document.getElementById('cnum').textContent=(cur+1)+' / '+SLIDES.length;
+  document.getElementById('cnum').textContent=`${cur+1} / ${SLIDES.length}`;
+  document.getElementById('cfill').style.width=`${((cur+1)/SLIDES.length)*100}%`;
+  document.getElementById('cnext').textContent=cur===SLIDES.length-1?'↺ Restart':'Next →';
+  
+  onSlide(cur);
+  // Restart auto-advance timer for this slide
+  if(autoAdvance) startAutoTimer();
+}
+function next(){if(cur===SLIDES.length-1)goTo(0);else goTo(cur+1);}
+function prev(){if(cur>0)goTo(cur-1);}
+
+// ── AUTO-ADVANCE ENGINE ──────────────────────────────────────────────────
+function startAutoTimer(){
+  clearTimeout(autoAdvanceTimer);
+  clearInterval(autoAdvanceCountdown);
+  const dur=(SLIDES[cur].dur||10)*1000;
+  autoCountVal=SLIDES[cur].dur||10;
+  updateAutoUI();
+  autoAdvanceCountdown=setInterval(()=>{
+    autoCountVal=Math.max(0,autoCountVal-1);
+    updateAutoUI();
+  },1000);
+  autoAdvanceTimer=setTimeout(()=>{
+    clearInterval(autoAdvanceCountdown);
+    next();
+  },dur);
+}
+function stopAutoTimer(){
+  clearTimeout(autoAdvanceTimer);
+  clearInterval(autoAdvanceCountdown);
+  autoCountVal=0;
+  updateAutoUI();
+}
+function toggleAuto(){
+  autoAdvance=!autoAdvance;
+  const btn=document.getElementById('autoBtn');
+  if(autoAdvance){
+    btn.textContent='⏸ Pause';
+    btn.style.background='rgba(255,107,0,0.15)';
+    btn.style.color='var(--or)';
+    startAutoTimer();
+  } else {
+    btn.textContent='▶ Auto';
+    btn.style.background='rgba(0,0,0,0.07)';
+    btn.style.color='';
+    stopAutoTimer();
+  }
+}
+function updateAutoUI(){
+  const el=document.getElementById('autoCount');
+  if(el) el.textContent=autoAdvance&&autoCountVal>0?autoCountVal+'s':'';
+}
+document.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next();}
+  if(e.key==='ArrowLeft'){e.preventDefault();prev();}
+});
+
+// Touch/swipe — smart: only trigger if horizontal AND slide is at top (not mid-scroll)
+let tx=0,ty=0,tScrollY=0;
+document.addEventListener('touchstart',e=>{
+  tx=e.touches[0].clientX;ty=e.touches[0].clientY;
+  const sl=document.getElementById(SLIDES[cur].id);
+  tScrollY=sl?sl.scrollTop:0;
+},{passive:true});
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx;
+  const dy=e.changedTouches[0].clientY-ty;
+  const sl=document.getElementById(SLIDES[cur].id);
+  const scrollY=sl?sl.scrollTop:0;
+  // Only nav if: clear horizontal swipe AND the slide hasn't scrolled much
+  const isHorizSwipe=Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*2;
+  const notScrolled=Math.abs(scrollY-tScrollY)<10;
+  if(isHorizSwipe&&notScrolled){if(dx<0)next();else prev();}
+},{passive:true});
+// Tap bottom corners
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('button,a,input,select,.game-opt,.kt,.srow,.stab,.seg-btn,.wa-db,.btn,.vitem,.nc-card'))return;
+  const h=window.innerHeight,w=window.innerWidth,y=e.clientY,x=e.clientX;
+  if(y>h*0.75){if(x>w/2)next();else prev();}
+});
+
+// Show hint once on mobile
+if(window.innerWidth<=768&&!localStorage.getItem('tvhint')){
+  localStorage.setItem('tvhint','1');
+  setTimeout(()=>{
+    const h=document.createElement('div');
+    h.style.cssText='position:fixed;bottom:66px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:white;padding:10px 18px;border-radius:20px;font-size:12px;font-weight:500;z-index:9999;white-space:nowrap;pointer-events:none';
+    h.textContent='← Swipe or tap bottom corners to navigate →';
+    document.body.appendChild(h);
+    setTimeout(()=>{h.style.transition='opacity .4s';h.style.opacity='0';setTimeout(()=>h.remove(),400);},3000);
+  },1500);
+}
+
+// ═══ SLIDE-SPECIFIC INIT ══════════════════════════
+function onSlide(n){
+  const id=SLIDES[n].id;
+  if(id==='s5') setTimeout(initDashCharts,180);
+  if(id==='s6') setTimeout(()=>{ const el=document.getElementById('xpF'); if(el) el.style.width='16%'; },400);
+  if(id==='s7') setTimeout(initPlaylist,100);
+  else if(typeof stopVidTimer==='function') stopVidTimer(); // stop video countdown on other slides
+  if(id==='s9') resetAgents();
+}
+
+// ═══ DASHBOARD CHARTS ═════════════════════════════
+function dc(id){} // Charts now pure CSS — no Chart.js needed
+function initDashCharts(){} // CSS charts render immediately, no init needed
+
+// ═══ KIDS GAME ════════════════════════════════════
+const GQS=[
+  {q:'7 × 8 = ?',opts:[48,56,63,54],ans:1},
+  {q:'15 + 27 = ?',opts:[40,42,38,44],ans:1},
+  {q:'9 × 6 = ?',opts:[54,48,63,56],ans:0},
+  {q:'64 ÷ 8 = ?',opts:[9,7,8,6],ans:2},
+  {q:'12 × 4 = ?',opts:[44,48,52,56],ans:1},
+];
+let gi=0,gs=0,gt=0;
+function kTap(s){toast(`📺 Loading ${s} videos...`,'info');}
+function launchGame(){
+  document.getElementById('gameBox').style.display='block';
+  renderGQ();
+}
+function renderGQ(){
+  const q=GQS[gi%GQS.length];
+  document.getElementById('gq').textContent=q.q;
+  document.getElementById('gsc').textContent=`Score: ${gs} / ${gt}`;
+  ['go0','go1','go2','go3'].forEach((id,i)=>{
+    const el=document.getElementById(id);el.textContent=q.opts[i];el.className='gopt';
+  });
+}
+function ga(idx){
+  const q=GQS[gi%GQS.length];gt++;
+  if(idx===q.ans){gs++;document.getElementById('go'+idx).classList.add('correct');toast('✅ Correct! +50 XP','ok');}
+  else{document.getElementById('go'+idx).classList.add('wrong');document.getElementById('go'+q.ans).classList.add('correct');toast('❌ Answer: '+q.opts[q.ans],'err');}
+  gi++;setTimeout(renderGQ,900);
+}
+
+// ═══ VIDEO PLAYLIST ══════════════════════════════
+const VIDS=[
+  {id:'D0NNR7E9RxA',ic:'🔢',title:'Numbers 1-100 Song',      sub:'Maths · Class 1-3 · Basic',   dur:'8 min'},
+  {id:'ENFRlNKUJtY',ic:'🔤',title:'Phonics & ABCD Song',      sub:'English · Class 1-3 · Basic',  dur:'7 min'},
+  {id:'cQwuBXGrgNY',ic:'📝',title:'Telugu Aksharalu — Vowels',sub:'Telugu · Class 1-3 · Basic',   dur:'8 min'},
+  {id:'ysIMSxSGTEQ',ic:'➕',title:'Addition for Kids',         sub:'Maths · Class 1-3 · Basic',   dur:'7 min'},
+  {id:'jZA2X7s7gOQ',ic:'🌿',title:'Plants and Animals',        sub:'Science · Class 1-5 · Basic', dur:'9 min'},
+  {id:'FWpEBL1YUaE',ic:'🌦️',title:'Weather and Seasons',      sub:'EVS · Class 1-3 · Basic',     dur:'8 min'},
+  {id:'VjDNHk-OMjg',ic:'🔬',title:'Human Body Systems',        sub:'Science · Class 6-8 · Medium',dur:'15 min'},
+  {id:'NybHckSEQBI',ic:'📐',title:'Algebra Basics',            sub:'Maths · Class 8-10 · Hard',   dur:'18 min'},
+];
+let curVid=0;
+let vidTimer=null; // separate from slide auto-advance timer
+
+function stopVidTimer(){ clearInterval(vidTimer); vidTimer=null; }
+
+function setVidCountdown(sec){
+  // Only run countdown while on the video slide
+  stopVidTimer();
+  let t=sec;
+  const el=document.getElementById('vidCountdown');
+  if(el) el.textContent=t;
+  vidTimer=setInterval(()=>{
+    // Stop if we've navigated away from video slide
+    if(SLIDES[cur].id!=='s7'){ stopVidTimer(); return; }
+    t--;
+    const el2=document.getElementById('vidCountdown');
+    if(el2) el2.textContent=t>0?t:'▶';
+    if(t<=0){
+      stopVidTimer();
+      const next=(curVid+1)%VIDS.length;
+      selectVid(next, false); // false = don't autoplay, just load next
+      toast('▶ Auto-loaded next: '+VIDS[next].title,'info');
+    }
+  },1000);
+}
+
+function initPlaylist(){
+  renderPL();
+  selectVid(0, false);
+}
+
+function renderPL(){
+  const el=document.getElementById('plItems');
+  if(!el) return;
+  el.innerHTML=VIDS.map((v,i)=>`
+    <div class="pl-item${i===curVid?' active':''}" onclick="selectVid(${i},true)">
+      <div class="pl-num">${i===curVid?'▶':i+1}</div>
+      <div class="pl-thumb">
+        <img src="https://img.youtube.com/vi/${v.id}/default.jpg"
+          onerror="this.parentNode.innerHTML='<div class=\"pl-thumb-ic\">${v.ic}</div>'"
+          style="width:100%;height:100%;object-fit:cover"/>
+      </div>
+      <div class="pl-info">
+        <div class="pl-title">${v.ic} ${v.title}</div>
+        <div class="pl-sub">${v.sub}</div>
+        <div class="pl-dur">⏱ ${v.dur}</div>
+      </div>
+    </div>`).join('');
+}
+
+function selectVid(i, autoplay){
+  curVid=i;
+  const v=VIDS[i];
+  // Update thumbnail
+  const thumb=document.getElementById('vidThumbImg');
+  const playBtn=document.getElementById('vidPlayBtn');
+  const frame=document.getElementById('ytFrame');
+  if(thumb){ thumb.src='https://img.youtube.com/vi/'+v.id+'/hqdefault.jpg'; thumb.style.display='block'; }
+  if(playBtn) playBtn.style.display='flex';
+  if(frame){ frame.style.display='none'; frame.src=''; }
+  // Update now-bar
+  const ic=document.getElementById('npIc'); if(ic) ic.textContent=v.ic;
+  const tt=document.getElementById('npTitle'); if(tt) tt.textContent=v.title;
+  const sb=document.getElementById('npSub'); if(sb) sb.textContent=v.sub+' · '+v.dur;
+  // Re-render playlist to update active state
+  renderPL();
+  // Start countdown to next video
+  setVidCountdown(20);
+  if(autoplay) playCurrentVid();
+}
+
+function playCurrentVid(){
+  const v=VIDS[curVid];
+  const thumb=document.getElementById('vidThumbImg');
+  const playBtn=document.getElementById('vidPlayBtn');
+  const frame=document.getElementById('ytFrame');
+  if(thumb) thumb.style.display='none';
+  if(playBtn) playBtn.style.display='none';
+  if(frame){
+    frame.style.display='block';
+    frame.src='https://www.youtube.com/embed/'+v.id+'?autoplay=1&rel=0&playsinline=1';
+  }
+  stopVidTimer(); // Stop countdown while video plays
+  const cd=document.getElementById('vidCountdown'); if(cd) cd.textContent='▶';
+}
+
+function markWatched(){
+  toast('✅ '+VIDS[curVid].title+' completed! +50 XP','ok');
+  const next=(curVid+1)%VIDS.length;
+  setTimeout(()=>selectVid(next,false),800);
+}
+
+// YT postMessage: video ended → auto next
+window.addEventListener('message',e=>{
+  try{
+    const d=JSON.parse(e.data);
+    if((d.event==='onStateChange'&&d.info===0)||(d.info&&d.info.playerState===0)){
+      const next=(curVid+1)%VIDS.length;
+      selectVid(next,false);
+    }
+  }catch(_){}
+});
+
+// ═══ NOTIFICATION ACTIONS ════════════════════════
+function notifParent(name){
+  addWA(`💬 Parent Alert — ${name}`,`Attendance alert for <strong>${name}</strong> sent to parent via WhatsApp. Response expected within 24 hrs.`,'wa-tg-h','PARENT NOTIFIED');
+  toast(`💬 WhatsApp sent to ${name}'s parents`,'ok');
+}
+function notifTeacher(name){
+  toast(`👨‍🏫 Teacher alerted — ${name} flagged on their dashboard`,'ok');
+  addWA(`👨‍🏫 Teacher Alert — ${name}`,`Class teacher has been notified. ${name} requires immediate attention. Dashboard alert active.`,'wa-tg-w','TEACHER ALERTED');
+}
+function notifPrincipal(name){
+  toast(`🏫 Principal notified — fraud evidence sent`,'ok');
+  addWA(`🏫 Principal — Fraud Flag`,`Meal fraud flagged for <strong>${name}</strong>. Evidence: 25 meals claimed vs 9 expected. Your sign-off required.`,'wa-tg-f','PRINCIPAL ALERTED');
+}
+function notifAuthority(name){
+  toast(`🏛️ Education Authority notified — report sent`,'ok');
+  addWA(`🏛️ Authority Report`,`${name} alert escalated to District Education Officer. Case ID generated. Full audit trail available at /reports/audit.`,'wa-tg-w','AUTHORITY NOTIFIED');
+}
+function addWA(from,text,tagClass,tagText){
+  const body=document.getElementById('waBody');
+  const d=document.createElement('div');
+  d.className='wa-bbl';
+  d.innerHTML=`<div class="wa-frm">🏫 TGVVK System</div><div class="wa-tg ${tagClass}">${tagText}</div><div class="wa-txt">${text}</div><div class="wa-tm">Just now · Sent ✓</div>`;
+  body.appendChild(d);body.scrollTop=body.scrollHeight;
+}
+function resolveAl(btn){
+  const row=btn.closest('[style*="padding:12px"]')||btn.closest('div');
+  btn.textContent='✓ Resolved';btn.disabled=true;btn.style.opacity='.5';
+  const parent=btn.closest('[style*="border-bottom"]')||btn.parentElement?.parentElement;
+  if(parent)parent.style.opacity='.5';
+  toast('Alert resolved ✓','ok');
+}
+function waDone(id,name){
+  const b=document.getElementById(id);if(b){b.textContent=`✓ ${name} Done`;b.classList.add('done');b.disabled=true;}
+  toast(`Alert for ${name} acknowledged`,'ok');
+}
+
+// ═══ AGENT ANIMATION ══════════════════════════════
+const ARUN=['reading attendance...','evaluating risk...','creating alert...','checking meals...','matching content...','computing probability...'];
+const ADONE=['att: 45%','risk: HIGH','alert created','FRAUD detected','3 items matched','prob: 77%'];
+function resetAgents(){
+  for(let i=0;i<6;i++){
+    const n=document.getElementById('an'+i);
+    const s=document.getElementById('as'+i);
+    const a=document.getElementById('aa'+i);
+    if(n){n.className='anode';if(s)s.textContent=i===2?'conditional':'waiting';}
+    if(a)a.className='aarr';
+  }
+  document.getElementById('aresult').style.display='none';
+  const b=document.getElementById('arunBtn');
+  if(b){b.style.display='inline-flex';b.textContent='▶ Run Pipeline — Ravi Kumar';b.disabled=false;}
+}
+function runAgents(){
+  const btn=document.getElementById('arunBtn');btn.disabled=true;btn.textContent='Running...';
+  let step=0;
+  function tick(){
+    if(step>0){
+      const pn=document.getElementById('an'+(step-1));
+      const ps=document.getElementById('as'+(step-1));
+      const pa=document.getElementById('aa'+(step-1));
+      if(pn)pn.className='anode done';if(ps)ps.textContent=ADONE[step-1];if(pa)pa.className='aarr lit';
+    }
+    if(step<6){
+      const n=document.getElementById('an'+step);const s=document.getElementById('as'+step);
+      if(n)n.className='anode run';if(s)s.textContent=ARUN[step];
+      step++;setTimeout(tick,620);
+    } else {
+      document.getElementById('aresult').style.display='grid';
+      btn.style.display='none';
+      toast('✅ Pipeline complete — 6 agents processed Ravi Kumar','ok');
+    }
+  }
+  tick();
+}
+
+// ═══ STAKEHOLDER TABS ═════════════════════════════
+function switchStake(el,panelId){
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.stake-panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ═══ TOAST ════════════════════════════════════════
+function toast(msg,type='ok'){
+  const t=document.createElement('div');
+  t.className=`toast t-${type}`;t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>{t.style.transition='opacity .3s';t.style.opacity='0';setTimeout(()=>t.remove(),300);},2800);
+}
+
+// ═══ INIT ═════════════════════════════════════════
+goTo(0);
+</script>
+
+</body>
+</html>
